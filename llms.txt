@@ -1,0 +1,41 @@
+# The Unity Run Club (URC) — The Unity Run Club Bangladesh
+
+> The Unity Run Club (URC) is a community running club in Cumilla, Bangladesh, started in 2025. Its motto is "Run together, grow together." Runners of every level, including complete beginners, are welcome.
+
+## Facts
+
+- Name: The Unity Run Club (URC), also known as The Unity Run Club Bangladesh
+- Location: Cumilla, Bangladesh
+- Started: 2025
+- What it does: community group runs, running events, a Bangladesh race calendar, a member blog, and a Strava-based leaderboard and Monthly Champion.
+- Joining: create an account on the website with Google, or with email and password (verify your email). Mobile number is contact information only, not a login method. Strava is optional; connecting it from Profile & Settings syncs runs to the public leaderboard (name and total kilometres only).
+- Official Members are approved by the club admin and receive a member number.
+- Jersey / Shop: official URC jersey pre-order 550 BDT, or 4.30 euro in Italy/Europe, paid directly on the website by card, PayPal, Google Pay, Apple Pay or Satispay via Stripe. Cap coming soon, Notify me. Medal earned only, not for sale.
+- Group run and event dates, times and meeting places are announced on the Runs and Events pages and in the Facebook group. No fixed weekly time is published, so check those pages for the next run.
+
+## Pages
+
+- [Home](https://theunityrunclub.com/): what the club is, how to join, FAQ
+- [About](https://theunityrunclub.com/about): about the club
+- [Runs](https://theunityrunclub.com/runs): upcoming group runs and RSVP
+- [Events](https://theunityrunclub.com/events): club events and registration
+- [Race Calendar](https://theunityrunclub.com/races): upcoming races in Bangladesh
+- [Leaderboard](https://theunityrunclub.com/leaderboard): Strava-synced member totals
+- [Monthly Champion](https://theunityrunclub.com/champion): most synced kilometres this month
+- [Gallery](https://theunityrunclub.com/gallery): run moments and photos
+- [Blog](https://theunityrunclub.com/blog): member stories and training tips
+- [Jersey](https://theunityrunclub.com/t-shirt): official jersey notify list
+- [Shop](https://theunityrunclub.com/shop): official jersey shop / order page
+- [Join](https://theunityrunclub.com/signup): create an account
+
+## Social
+
+- Facebook: https://www.facebook.com/share/14z5LkBTt7X/
+- Facebook group: https://www.facebook.com/share/g/18GFdb2TZD/
+- Instagram: https://www.instagram.com/unityrunclub.urc
+
+## Contact
+
+- Admin: admin@theunityrunclub.com
+- Events: events@theunityrunclub.com
+- Sponsor: sponsor@theunityrunclub.com

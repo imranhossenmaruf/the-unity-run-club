@@ -1,0 +1,1782 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#063d24"><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="URC"><meta name="robots" content="noindex,nofollow"><title>URC Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f8f6;color:#12261a}
+header{background:#063d24;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:20px}header span{opacity:.85;font-size:13px}
+button{background:#063d24;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
+button.orange{background:#f97316}button.ghost{background:#fff;color:#063d24;border:1px solid #cfe0d4}button.small{padding:6px 10px;font-size:13px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff;border-bottom:1px solid #dde8de;position:sticky;top:0;z-index:5}
+nav button{background:#eef5ef;color:#063d24;white-space:nowrap}nav button.on{background:#f97316;color:#fff}
+main{max-width:1100px;margin:auto;padding:16px}.card{background:#fff;border:1px solid #dde8de;border-radius:16px;padding:16px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.num{font-size:30px;font-weight:800;color:#063d24}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}input,select,textarea{width:100%;padding:11px;border:1px solid #c9d8cc;border-radius:10px;font:inherit;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid #edf2ed;vertical-align:top}.wrap{overflow-x:auto}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:#e8f3ea;font-size:12px;font-weight:700}.pill.p{background:#fff1e5;color:#9a4a00}
+#msg{position:fixed;left:16px;right:16px;bottom:16px;background:#12261a;color:#fff;padding:13px 16px;border-radius:12px;display:none;z-index:9}
+#msg.ok{background:#0b6339}#msg.bad{background:#b42318}
+button.danger{background:#fff;color:#b42318;border:2px solid #b42318}button[disabled]{opacity:.55;cursor:wait}
+.thumb-link{display:inline-block;line-height:0}.thumb-link .thumb{display:block}
+.confirm-ov{position:fixed;inset:0;z-index:100;background:rgba(6,24,15,.58);display:grid;place-items:center;padding:18px}
+.confirm-box{background:#fff;border-radius:18px;padding:24px;max-width:440px;width:100%;box-shadow:0 30px 70px -24px rgba(0,0,0,.65)}
+.confirm-box h2{margin:0 0 8px;font-size:21px}.confirm-box p{margin:0;color:#41564a;line-height:1.55;overflow-wrap:anywhere}
+.confirm-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.confirm-actions button{flex:1;min-height:48px}
+.confirm-actions .confirm-yes{background:#b42318;color:#fff;border:2px solid #b42318}
+.login{max-width:420px;margin:60px auto;text-align:center}.muted{color:#5b6f60;font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+h2{margin:4px 0 12px}h3{margin:18px 0 8px}
+.chip{display:inline-block;margin:3px;padding:6px 12px;border-radius:99px;background:#e8f3ea;color:#063d24;font-weight:800;cursor:pointer;border:2px solid transparent}.chip.on{background:#f97316;color:#fff}.photoq{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.photoq .card{margin:0}.photoq img{width:100%;height:180px;object-fit:cover;border-radius:10px}.thumb{width:90px;height:64px;object-fit:cover;border-radius:8px}
+
+/* live previews (theme + event) */
+.pv-wrap{margin-top:14px}
+.pv-site{border:1px solid #dde8de;border-radius:18px;overflow:hidden;background:var(--pv-bg,#f6f8f6);color:var(--pv-ink,#12261a)}
+.pv-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:linear-gradient(92deg,var(--pv-deep),var(--pv-a) 62%,var(--pv-b) 140%);color:#fff}
+.pv-head b{font-size:16px}.pv-head small{display:block;opacity:.9;font-size:11px}
+.pv-btn{border:0;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;background:#fff;color:var(--pv-deep)}
+.pv-btn2{border:1.5px solid var(--pv-a);border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;background:#fff;color:var(--pv-deep)}
+.pv-hero{padding:22px 18px;background:linear-gradient(160deg,var(--pv-soft),var(--pv-soft2))}
+.pv-hero h3{margin:0 0 6px;font-size:26px;line-height:1.15;color:var(--pv-deep)}
+.pv-hero h3 em{font-style:normal;color:var(--pv-b)}
+.pv-hero p{margin:0 0 14px;color:var(--pv-muted);max-width:520px}
+.pv-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:16px}
+.pv-card{position:relative;overflow:hidden;background:#fff;border:1px solid var(--pv-border);border-radius:16px;padding:16px;box-shadow:0 16px 34px -24px rgba(0,0,0,.45)}
+.pv-card h4{margin:2px 0 6px;color:var(--pv-deep)}.pv-card p{margin:0;color:var(--pv-muted);font-size:14px}
+.pv-badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--pv-soft2);color:var(--pv-deep);font-size:12px;font-weight:800;margin-bottom:8px}
+.pv-foot{padding:12px 16px;background:linear-gradient(160deg,var(--pv-deep),var(--pv-a));color:#fff;font-size:13px}
+.theme-opts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.theme-opt{border:2px solid #dde8de;background:#fff;color:#12261a;border-radius:14px;padding:10px 12px;cursor:pointer;font-weight:800;display:flex;align-items:center;gap:8px}
+.theme-opt.sel{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.25)}
+.theme-opt .dot{width:18px;height:18px;border-radius:50%;flex:none}
+.ev-pv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ev-pv-card{overflow:hidden;border:1px solid #dde8de;border-radius:18px;background:#fff;box-shadow:0 18px 40px -26px rgba(6,61,36,.55)}
+.ev-pv-cover{position:relative;min-height:190px;background:linear-gradient(135deg,#0d2b1d,#0e7a46 58%,#e8490f)}
+.ev-pv-cover img{width:100%;height:220px;object-fit:cover;display:block}
+.ev-pv-cap{position:absolute;left:0;right:0;bottom:0;padding:48px 18px 14px;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.78),transparent)}
+.ev-pv-cap b{display:block;font-size:21px;line-height:1.25}
+.ev-pv-cap span{display:inline-block;margin-top:7px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.92);color:#0d2b1d;font-size:13px;font-weight:800}
+.ev-pv-body{padding:16px 18px 18px}.ev-pv-body h4{margin:0 0 8px;font-size:20px}
+.ev-pv-body p{margin:0 0 10px;color:#5b6f60;line-height:1.55}
+.ev-pv-meta{color:#0b6339!important;font-weight:800}
+.ev-pv-page{border:1px solid #dde8de;border-radius:18px;overflow:hidden;background:#fff}
+.ev-pv-page .ev-pv-cover img{height:240px}
+.ev-pv-route{width:100%;border-radius:14px;display:block;margin:10px 0}
+.up-prev{max-width:100%;max-height:240px;border-radius:14px;display:block;margin:8px 0}
+#msg{left:auto;right:16px;max-width:min(440px,calc(100vw - 32px));box-shadow:0 18px 40px -16px rgba(0,0,0,.5);font-weight:700;z-index:50}
+nav{flex-wrap:wrap;overflow:visible;align-items:flex-start}
+.tab-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tab-group b{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5b6f60;width:100%}
+#tabSearch{max-width:320px;margin:12px 12px 0}
+.reg-tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:12px 0}
+@media(max-width:720px){.reg-tools{grid-template-columns:1fr}
+ #regWrap .wrap{overflow:visible}
+ #regWrap table,#regWrap tr,#regWrap td{display:block;width:100%}
+ #regWrap tr:first-child{display:none}
+ #regWrap tr{border:1px solid #dde8de;border-radius:14px;padding:10px 12px;margin:0 0 12px;background:#fff}
+ #regWrap td{border:0;padding:6px 0}
+ #regWrap td::before{content:attr(data-label);display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5b6f60;margin-bottom:2px}}
+
+/* Visitors & Logins dashboard */
+.vis-guide{background:#eef7f0;border:1px solid #cfe5d8;border-radius:14px;padding:14px 16px;line-height:1.65;margin:0 0 14px}
+.vis-guide p{margin:6px 0}.peak-line{font-size:17px;font-weight:800;color:#063d24;background:#fff7ed;border:1px solid #fed7aa;padding:12px 14px;border-radius:12px;line-height:1.5}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:700;color:#41564a;margin:8px 0 2px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:190px;border-bottom:2px solid #dde8de;margin-top:10px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.chart .bars{display:flex;align-items:flex-end;gap:1px;height:138px;width:100%;justify-content:center}
+.chart .bar{width:44%;max-width:16px;border-radius:4px 4px 0 0;background:#0e7a46;min-height:2px}
+.chart .bar.today{background:#f97316}.chart .bar.peak7{background:#063d24;box-shadow:0 0 0 2px #86c79b}
+.chart .bar.peakt{background:#c2410c;box-shadow:0 0 0 2px #fdba74}
+.chart .val{font-size:11px;font-weight:800;color:#063d24;height:15px;line-height:15px}
+.chart small{font-size:10px;color:#5b6f60;margin-top:6px;height:26px;line-height:1.25;text-align:center;white-space:nowrap}
+.day-chart .bar{width:70%;max-width:34px}
+.who-row{display:grid;grid-template-columns:170px 1.2fr 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #edf2ed;align-items:start}
+.who-row:last-child{border-bottom:0}.who-row .when{font-weight:700}.who-row .ago{color:#f97316;font-weight:800;font-size:13px}
+@media(max-width:720px){.who-row{grid-template-columns:1fr;gap:3px}.chart{height:170px}.chart .bars{height:118px}}
+
+/* ===== azfix16: admin mobile (360-430px), desktop untouched ===== */
+html,body{overflow-x:clip}
+img,video{max-width:100%}
+@media(max-width:720px){
+ header{padding:12px 14px;gap:8px}
+ header b{font-size:18px}
+ header button{min-height:44px}
+ /* tab nav: one swipeable row instead of a tall sticky wrapped block */
+ nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:10px 12px;gap:6px}
+ nav::-webkit-scrollbar{display:none}
+ .tab-group{flex-wrap:nowrap;flex:none;gap:6px}
+ .tab-group b{width:auto;align-self:center;white-space:nowrap}
+ nav button{min-height:44px;padding:10px 14px;flex:none}
+ #tabSearch{max-width:none;margin:12px 12px 0;width:calc(100% - 24px)}
+ main{padding:12px}
+ .card{padding:14px;border-radius:14px}
+ .grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+ .num{font-size:26px}
+ button{min-height:44px}
+ button.small{min-height:40px;padding:8px 12px}
+ .chip{min-height:40px;display:inline-flex;align-items:center}
+ input,select,textarea{font-size:16px;padding:12px;min-height:48px}
+ textarea{min-height:88px}
+ .wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .wrap table{min-width:560px}
+ #regWrap table{min-width:0}
+ th,td{padding:8px 7px}
+ .thumb{width:72px;height:52px}
+ .photoq{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+ .photoq img{height:140px}
+ .ev-pv-grid{grid-template-columns:1fr}
+ .pv-cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding:13px;gap:10px}
+ .pv-hero{padding:18px 15px}
+ .pv-hero h3{font-size:22px}
+ .pv-head{flex-wrap:wrap}
+ .theme-opt{min-height:48px}
+ .login{margin:32px auto}
+ .confirm-ov{padding:12px}
+ .confirm-box{padding:20px}
+ #msg{left:12px;right:12px;bottom:12px;max-width:none}
+ .chart small{font-size:9px}
+ .row{gap:7px}
+ .row button{flex:1 1 auto}
+}
+</style></head><body>
+<header><div><b>The Unity Run Club</b> <span>Admin Panel</span></div><div class="row"><span id="who"></span><button class="ghost small" id="logout" style="display:none">Log out</button></div></header>
+<div id="login" class="card login"><h2>Admin login</h2><p class="muted">Only the club admin account can use this panel.</p><button class="orange" id="google">Continue with Google</button><p class="muted" id="loginmsg"></p></div>
+<div id="app" style="display:none">
+<input id="tabSearch" type="search" placeholder="Search admin tabs… (e.g. event, member, sponsor)" aria-label="Search admin tabs"><nav id="tabs"></nav><main id="main"></main>
+</div><div id="msg" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.12.1/dist/JsBarcode.all.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script>
+/* Admin gate: compare a hash so the admin address itself is
+   never shipped in client code. Real authorization must also
+   be enforced server-side (Supabase RLS / role claims). */
+const ADMIN_EMAIL_HASH='8a27245040c93d33f317e63d2dcc048f9c4456a774109089b9f7f7621c2b80a8';
+async function isAdminEmail(email){try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(email||'').trim().toLowerCase()));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')===ADMIN_EMAIL_HASH}catch(e){return false}}
+const db=window.supabase.createClient('https://YOUR_PROJECT_REF.supabase.co','YOUR_SUPABASE_PUBLISHABLE_KEY');
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let _msgTimer;function confirmInline(text){return new Promise(res=>{let bar=document.getElementById('inlineConfirm');if(!bar){bar=document.createElement('div');bar.id='inlineConfirm';bar.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;background:#0b3d2e;color:#fff;padding:16px 18px;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:min(92vw,560px);font-weight:700';document.body.appendChild(bar);}bar.innerHTML='<span style="flex:1 1 220px"></span><button id="icYes" class="small orange">Yes, confirm</button><button id="icNo" class="small ghost">Cancel</button>';bar.querySelector('span').textContent=text;bar.style.display='flex';bar.querySelector('#icYes').onclick=()=>{bar.style.display='none';res(true)};bar.querySelector('#icNo').onclick=()=>{bar.style.display='none';res(false)};});}
+function msg(t,kind){const m=$('#msg');const bad=kind==='bad'||/^error|fail|hoy ni|hoyni|blocked|permission/i.test(String(t));const ok=kind==='ok'||(!bad&&/saved|deleted|on:|open|closed|added|updated|approved|save hoyeche/i.test(String(t)));m.className=bad?'bad':ok?'ok':'';m.textContent=(ok&&!/^✓/.test(t)?'✓ ':'')+t;m.style.display='block';clearTimeout(_msgTimer);_msgTimer=setTimeout(()=>m.style.display='none',bad?9000:5500)}
+const toast=msg;
+function err(e){msg('Error: '+(e&&e.message||e)+'. If this is a permission error, run ADMIN_SQL.sql + MEMBERS_SQL.sql in Supabase once.','bad')}
+/* In-page confirm (window.confirm can be suppressed in embedded
+   webviews, which made Delete look dead). Resolves true/false. */
+function confirmDialog(title,body,yesLabel){
+ return new Promise(resolve=>{
+  document.querySelector('.confirm-ov')?.remove();
+  const ov=document.createElement('div');ov.className='confirm-ov';
+  ov.innerHTML=`<div class="confirm-box" role="alertdialog" aria-modal="true" aria-label="${esc(title)}"><h2>${esc(title)}</h2><p>${esc(body)}</p><div class="confirm-actions"><button type="button" class="ghost confirm-no">Cancel</button><button type="button" class="confirm-yes">${esc(yesLabel||'Delete')}</button></div></div>`;
+  const done=v=>{document.removeEventListener('keydown',onKey,true);ov.remove();resolve(v)};
+  const onKey=e=>{if(e.key==='Escape'){e.preventDefault();done(false)}};
+  document.addEventListener('keydown',onKey,true);
+  ov.addEventListener('click',e=>{if(e.target===ov)done(false)});
+  ov.querySelector('.confirm-no').onclick=()=>done(false);
+  ov.querySelector('.confirm-yes').onclick=()=>done(true);
+  document.body.appendChild(ov);
+  ov.querySelector('.confirm-no').focus();
+ });
+}
+/* Cover URL may live in any of these columns (older/newer schema). */
+const coverOf=r=>String((r&&(r.cover_image_url||r.cover_url||r.image_url))||'').trim();
+/* Stored cover values come from user-writable rows: only ever render
+   an https: URL (uploaded covers live on Supabase Storage). Anything
+   else (javascript:, data:, http:) renders as no cover, never a link. */
+const safeCoverUrl=u=>{try{const p=new URL(String(u||''));return p.protocol==='https:'?p.href:''}catch(e){return ''}};
+const coverThumb=(r,alt)=>{const u=safeCoverUrl(coverOf(r));return u?`<a class="thumb-link" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Cover photo boro kore dekhun"><img class="thumb" src="${esc(u)}" alt="${esc(alt||'Cover photo')}" loading="lazy" referrerpolicy="no-referrer"></a>`:'-'};
+/* Write a row, dropping ONLY the exact column the database says is
+   missing, then retrying. The old fallback dropped cover_image_url
+   whenever ANY column (e.g. reviewed_at) was missing, so races saved
+   with an empty cover. Returns {data,error,dropped}. */
+function missingColumn(error,payload){
+ const text=String((error&&error.message)||'')+' '+String((error&&error.details)||'')+' '+String((error&&error.hint)||'');
+ const pats=[/could not find the '([a-z0-9_]+)' column/i,/column "([a-z0-9_]+)"/i,/'([a-z0-9_]+)' column/i,/column ([a-z0-9_]+) (?:of|does not exist)/i];
+ for(const p of pats){const m=text.match(p);if(m&&Object.prototype.hasOwnProperty.call(payload,m[1]))return m[1]}
+ if(/schema cache|column/i.test(text)){
+  /* Unnamed schema error: drop optional bookkeeping columns one at
+     a time — never a cover column on a guess. */
+  const optional=['reviewed_at','updated_at','district','author_member_number'];
+  return optional.find(k=>Object.prototype.hasOwnProperty.call(payload,k))||null;
+ }
+ return null;
+}
+async function writeRow(tableName,id,row){
+ const payload={...row};const dropped=[];
+ for(let attempt=0;attempt<10;attempt++){
+  const query=id?db.from(tableName).update(payload).eq('id',id):db.from(tableName).insert(payload);
+  const {data,error}=await query.select();
+  if(!error)return{data:(data&&data[0])||null,rows:data||[],dropped,payload};
+  const col=missingColumn(error,payload);
+  if(!col)return{data:null,rows:[],error,dropped,payload};
+  delete payload[col];dropped.push(col);
+ }
+ return{data:null,rows:[],error:new Error('Save retry limit — column mismatch'),dropped,payload};
+}
+const TABS=[['dash','Dashboard'],['accounts','Accounts (Gmail list)'],['loginhistory','Login History'],['visitors','Visitors'],['growth','SEO, Recording & Updates'],['theme','Theme'],['events','Events'],['regs','Registrations'],['photos','Photos / Bib OCR'],['gallery','Share Your Run Moments / Gallery Photos'],['members','Members'],['strava','Strava & Leaderboard'],['races','Race Calendar'],['blog','News / Blog Review'],['sponsors','Sponsors & Forms'],['jersey','Jersey Notify'],['vols','Volunteers'],['results','Results'],['live','Live Tracking'],['orders','Shop / Jersey Orders'],['notices','Notices'],['scanner','Kit Scanner'],['attendance','Attendance QR'],['ticker','Ticker'],['share','Share Preview (WhatsApp/Facebook)']];
+let tab='dash';
+const TAB_GROUPS=[['Overview',['dash','accounts','loginhistory','visitors','growth','theme','ticker','share']],['Events & races',['events','regs','photos','results','live','scanner','attendance','races']],['People & club',['members','strava','vols','sponsors','jersey','orders']],['Content',['gallery','blog','notices']]];
+function renderTabs(filter=''){const f=filter.trim().toLowerCase();$('#tabs').innerHTML=TAB_GROUPS.map(([g,keys])=>{const btns=keys.map(k=>TABS.find(t=>t[0]===k)).filter(t=>t&&(!f||t[1].toLowerCase().includes(f)||g.toLowerCase().includes(f)));return btns.length?`<span class="tab-group"><b>${g}</b>${btns.map(([k,v])=>`<button data-t="${k}" class="${k===tab?'on':''}">${v}</button>`).join('')}</span>`:''}).join('')||'<span class="muted">No tab matches.</span>'}
+renderTabs();
+$('#tabSearch').addEventListener('input',e=>renderTabs(e.target.value));
+$('#tabs').onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;render()}};
+$('#google').onclick=()=>db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/admin'}});
+$('#logout').onclick=async()=>{await db.auth.signOut();location.reload()};
+async function gate(){
+ const {data}=await db.auth.getSession();const u=data.session?.user;
+ if(!u)return;
+ if(!(await isAdminEmail(u.email))){$('#loginmsg').textContent='This account is not the club admin: '+u.email;await db.auth.signOut();return}
+ $('#login').style.display='none';$('#app').style.display='block';$('#logout').style.display='';$('#who').textContent=u.email;render();
+}
+/* Record admin sign-ins in login history (Visitors & Logins tab).
+   Soft-fail: if VISITOR_TRACKING_SQL.sql has not been run yet,
+   nothing breaks. */
+async function recordAdminLogin(user){
+ try{
+  if(!user||!(await isAdminEmail(user.email)))return;
+  const prev=JSON.parse(sessionStorage.getItem('urc-admin-login-recorded')||'null');
+  if(prev&&prev.id===user.id&&(Date.now()-prev.at)<120000)return;
+  sessionStorage.setItem('urc-admin-login-recorded',JSON.stringify({id:user.id,at:Date.now()}));
+  const meta=user.user_metadata||{};
+  await db.from('login_events').insert({user_id:user.id,email:user.email||null,phone:user.phone||null,name:String(meta.full_name||meta.name||'').slice(0,120)||null,provider:(user.app_metadata&&user.app_metadata.provider)||'google',event_type:'login',device:/iPad|Tablet/i.test(navigator.userAgent)?'tablet':/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop',browser:null,country:null,city:null,source:'admin'});
+ }catch(e){}
+}
+db.auth.onAuthStateChange((event,session)=>{gate();if(event==='SIGNED_IN'&&session?.user)recordAdminLogin(session.user)});gate();
+async function q(table,cols='*',order='created_at'){const {data,error}=await db.from(table).select(cols).order(order,{ascending:false}).limit(500);if(error)throw error;return data}
+function table(rows,cols){if(!rows.length)return '<p class="muted">Nothing here yet.</p>';return '<div class="wrap"><table><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+c[1](r)+'</td>').join('')+'</tr>').join('')+'</table></div>'}
+const pill=s=>`<span class="pill ${s==='pending'||s==='new'||s==='waiting'?'p':''}">${esc(s||'-')}</span>`;
+/* Image upload only: preview + existing-image keeper (no image link inputs anywhere) */
+window.showImgPreview=(prevId,url)=>{const p=document.getElementById(prevId);const ok=/^(https:|blob:|data:image\/)/i.test(String(url||''));if(p)p.innerHTML=ok?`<img class="up-prev" src="${esc(url)}" alt="Image preview" referrerpolicy="no-referrer">`:''};
+window.bindImgPreview=(fileId,prevId,hiddenId)=>{const f=document.getElementById(fileId);if(!f)return;const h=hiddenId?document.getElementById(hiddenId):null;if(h&&h.value)showImgPreview(prevId,h.value);f.addEventListener('change',()=>{const file=f.files?.[0];showImgPreview(prevId,file?URL.createObjectURL(file):(h?.value||''))})};
+/* Theme live preview (admin Theme tab) */
+const THEME_PV={
+ normal:{name:'Normal',deep:'#063d24',a:'#0e7a46',b:'#e8490f',soft:'#e8f3ea',soft2:'#ffe8d6',bg:'#f6f8f6',ink:'#12261a',muted:'#5b6f60',border:'#dde8de'},
+ victory:{name:'Victory Month (December)',deep:'#003d2c',a:'#006a4e',b:'#d21034',soft:'#dff3e8',soft2:'#ffe0e6',bg:'#f4faf6',ink:'#06231a',muted:'#33584a',border:'#cfe5d8'},
+ newyear:{name:'New Year (January)',deep:'#5c0000',a:'#a80000',b:'#d40000',soft:'#fff1f1',soft2:'#ffe3e3',bg:'#fff7f7',ink:'#3d0a0a',muted:'#7a3a3a',border:'#f3d2d2'},
+ language:{name:'Language Month (February)',deep:'#000000',a:'#141414',b:'#c8102e',soft:'#ededed',soft2:'#ffdfe4',bg:'#f7f7f7',ink:'#141414',muted:'#4a4a4a',border:'#dddddd'},
+ 'eid-fitr':{name:'Eid-ul-Fitr',deep:'#03382a',a:'#065f46',b:'#c9a227',soft:'#d9f2e7',soft2:'#fbf0c8',bg:'#f5faf7',ink:'#063528',muted:'#356354',border:'#cfe5da'},
+ 'eid-adha':{name:'Eid-ul-Adha',deep:'#0a331d',a:'#14532d',b:'#d97706',soft:'#dcf0e2',soft2:'#fdeeda',bg:'#f6faf6',ink:'#0d2f1c',muted:'#3c5c47',border:'#d3e6d8'},
+ festive:{name:'Festive',deep:'#3b1478',a:'#6d28d9',b:'#ea580c',soft:'#eadfff',soft2:'#ffe4d1',bg:'#faf7ff',ink:'#2a1060',muted:'#55427e',border:'#e2d5f7'}
+};
+Object.values(THEME_PV).forEach(t=>t.dot=`linear-gradient(135deg,${t.a} 50%,${t.b} 50%)`);
+window.previewTheme=k=>{
+ const t=THEME_PV[k]||THEME_PV.normal;const key=THEME_PV[k]?k:'normal';
+ window._selTheme=key;
+ document.querySelectorAll('[data-theme-opt]').forEach(b=>b.classList.toggle('sel',b.dataset.themeOpt===key));
+ const nameEl=document.getElementById('pvThemeName');if(nameEl)nameEl.textContent=t.name+(key===window._curTheme?' (ekhon on ache)':' (preview — save korle on hobe)');
+ const box=document.getElementById('themePreview');if(!box)return;
+ const vars=`--pv-bg:${t.bg};--pv-ink:${t.ink};--pv-deep:${t.deep};--pv-a:${t.a};--pv-b:${t.b};--pv-soft:${t.soft};--pv-soft2:${t.soft2};--pv-muted:${t.muted};--pv-border:${t.border};--pv-glow:transparent`;
+ box.innerHTML=`<div class="pv-site" style="${vars}">
+  <div class="pv-head"><div><b>The Unity Run Club</b><small>Cumilla, Bangladesh</small></div><button type="button" class="pv-btn">Log in</button></div>
+  <div class="pv-hero"><h3>Run Together.<br><em>Grow Stronger.</em></h3><p>Join The Unity Run Club community and run with us.</p><button type="button" class="pv-btn2">Join the club</button></div>
+  <div class="pv-cards">
+   <div class="pv-card"><span class="pv-badge">Next Run</span><h4>No upcoming run announced yet</h4><p>New run announce hole ekhane dekhabe.</p></div>
+   <div class="pv-card"><span class="pv-badge">Monthly Champion</span><h4>Most km this month</h4><p>Leaderboard theke automatic calculate hobe.</p></div>
+   <div class="pv-card"><span class="pv-badge">Partner With Us</span><h4>Support the club</h4><p>Sponsor hote chaile apply korun.</p></div>
+  </div>
+  <div class="pv-foot">The Unity Run Club — ${esc(t.name)} theme preview</div>
+ </div>`;
+};
+/* Event live preview (admin Events tab) */
+window.updateEventPreview=()=>{
+ const box=document.getElementById('evPreview');if(!box)return;
+ const v=id=>(document.getElementById(id)?.value||'').trim();
+ const title=v('ev_title')||'Event title',slug=(v('ev_slug')||'event-slug').toLowerCase().replace(/[^a-z0-9-]+/g,'-');
+ const date=v('ev_starts')?v('ev_starts').replace('T',' '):'Date not set yet';
+ const loc=v('ev_location')||'Location not set yet',desc=v('ev_desc')||'Event description ekhane dekhabe.';
+ const pub=document.getElementById('ev_pub')?.value==='true';
+ const cover=window._evCoverPreview||v('ev_cover'),route=window._evRoutePreview||v('ev_route_img');
+ const open=v('ev_open')?v('ev_open').replace('T',' '):'not set',cap=v('ev_cap');
+ const vol=document.getElementById('ev_vol')?.checked;
+ const coverHtml=cover?`<img src="${esc(cover)}" alt="">`:'';
+ const capHtml=`<div class="ev-pv-cap"><b>${esc(title)}</b><span>${esc(date)}</span> <span>${esc(loc)}</span></div>`;
+ box.innerHTML=`<div class="ev-pv-grid">
+  <div><h4>Event card (list-e jemon dekhabe)</h4><div class="ev-pv-card"><div class="ev-pv-cover">${coverHtml}${capHtml}</div><div class="ev-pv-body"><h4>${esc(title)}</h4><p class="ev-pv-meta">${esc(date)} · ${esc(loc)}</p><p>${esc(desc)}</p><p><span class="pill ${pub?'':'p'}">${pub?'Published':'Draft — website-e dekhabe na'}</span></p></div></div></div>
+  <div><h4>Event page (/event/${esc(slug)})</h4><div class="ev-pv-page"><div class="ev-pv-cover">${coverHtml}${capHtml}</div><div class="ev-pv-body"><h4>${esc(title)}</h4><p class="ev-pv-meta">${esc(date)} · ${esc(loc)}</p><p>${esc(desc)}</p><p>Registration opens: <b>${esc(open)}</b>${cap?` · Capacity: <b>${esc(cap)}</b>`:''}</p><p>Volunteer applications: <b>${vol?'open':'closed'}</b></p>${v('ev_start')||v('ev_finish')?`<p>Start: ${esc(v('ev_start')||'-')} · Finish: ${esc(v('ev_finish')||'-')}${v('ev_water')?` · Water: ${esc(v('ev_water'))}`:''}</p>`:''}${route?`<img class="ev-pv-route" src="${esc(route)}" alt="Route map">`:''}</div></div></div>
+ </div>`;
+};
+function bindEventPreview(){
+ const ids=['ev_title','ev_slug','ev_starts','ev_location','ev_cover','ev_desc','ev_pub','ev_open','ev_close','ev_cap','ev_start','ev_finish','ev_water','ev_route_img','ev_vol'];
+ ids.forEach(id=>{const el=document.getElementById(id);if(el){el.addEventListener('input',updateEventPreview);el.addEventListener('change',updateEventPreview)}});
+ const cf=document.getElementById('ev_cover_file');if(cf)cf.addEventListener('change',()=>{const f=cf.files?.[0];window._evCoverPreview=f?URL.createObjectURL(f):'';updateEventPreview()});
+ const rf=document.getElementById('ev_route_file');if(rf)rf.addEventListener('change',()=>{const f=rf.files?.[0];window._evRoutePreview=f?URL.createObjectURL(f):'';const p=document.getElementById('ev_route_preview');if(p)p.innerHTML=f?`<img class="up-prev" src="${window._evRoutePreview}" alt="Route map preview">`:'';updateEventPreview()});
+ updateEventPreview();
+}
+async function render(){
+ renderTabs(document.getElementById('tabSearch')?.value||'');
+ const m=$('#main');m.innerHTML='<div class="card">Loading…</div>';
+ try{await VIEWS[tab](m)}catch(e){m.innerHTML='<div class="card"><h2>Could not load</h2><p>'+esc(e.message||e)+'</p><p class="muted">Permission error hole Supabase SQL Editor-e ADMIN_SQL.sql ekbar run korte hobe.</p></div>'}
+}
+const VIEWS={
+async dash(m){
+ const names=[['member_profiles','Members'],['events','Events'],['event_registrations','Registrations'],['race_calendar','Races'],['blog_posts','Blog posts'],['sponsor_applications','Sponsor apps'],['jersey_notify','Jersey notify']];
+ let cards='';
+ for(const [t,label] of names){const {count,error}=await db.from(t).select('*',{count:'exact',head:true});cards+=`<div class="card"><div class="num">${error?'—':count}</div>${label}</div>`}
+ const {count:pendingCount,error:pendingErr}=await db.from('member_profiles').select('*',{count:'exact',head:true}).eq('status','pending');
+ cards+=`<div class="card"><div class="num">${pendingErr?'—':pendingCount}</div>Auto-approved members (pending should be 0)</div>`;
+ const {data}=await db.from('site_settings').select('*').eq('key','active_theme').maybeSingle();
+ m.innerHTML=`<div class="grid">${cards}</div><div class="card"><h2>Current theme: ${esc(data?.value||'normal')}</h2><p class="muted">Theme tab theke change kora jabe. Main website-e admin-er kono link nai.</p></div>`;
+},
+async theme(m){
+ const {data}=await db.from('site_settings').select('*');
+ const cur=data?.find(r=>r.key==='active_theme')?.value||'normal';
+ window._curTheme=cur;window._selTheme=cur;
+ const themes=[['normal','Normal'],['victory','Victory Month (December)'],['newyear','New Year (January)'],['language','Language Month (February)'],['eid-fitr','Eid-ul-Fitr'],['eid-adha','Eid-ul-Adha'],['festive','Festive']];
+ m.innerHTML=`<div class="card"><h2>Website theme</h2>
+ <p class="muted">Age theme select korun — niche live preview dekhabe. Preview pochondo hole <b>Save theme</b> chaple main website-e apply hobe. Save na korle website bodlabe na. Ekhon on ache: <b>${esc(cur)}</b></p>
+ <div class="theme-opts">${themes.map(([k,v])=>`<button type="button" class="theme-opt${k===cur?' sel':''}" data-theme-opt="${k}" onclick="previewTheme('${k}')"><span class="dot" style="background:${THEME_PV[k].dot}"></span>${v}${k===cur?' ✓ on ache':''}</button>`).join('')}</div>
+ <div class="pv-wrap"><h3>Live preview — <span id="pvThemeName">${esc(cur)}</span></h3><div id="themePreview"></div></div>
+ <p style="margin-top:14px"><button class="orange" id="saveThemeBtn" onclick="setTheme(window._selTheme)">Save theme (website-e apply)</button></p></div>`;
+ previewTheme(cur);
+},
+async events(m){
+ const evs=await q('events','*','starts_at');const cats=await q('event_categories');
+ window._evs=evs;
+ m.innerHTML=`<div class="card"><h2>Create / edit event</h2>
+ <input type="hidden" id="ev_id">
+ <label>Title</label><input id="ev_title" placeholder="Dhaka Run">
+ <label>Slug (URL: /event/slug) — small letters, numbers and hyphens only; must be unique. Edit it and the live preview below updates.</label><input id="ev_slug" placeholder="dhaka-run" pattern="[a-z0-9]+(-[a-z0-9]+)*"><p class="muted" id="ev_slug_msg"></p>
+ <label>Event date & time (Asia/Dhaka — Bangladesh time)</label><input id="ev_starts" type="datetime-local">
+ <label>Location</label><input id="ev_location">
+ <label>Cover photo upload</label><input id="ev_cover_file" type="file" accept="image/*"><input type="hidden" id="ev_cover"><div id="ev_cover_preview"></div>
+ <label>Description</label><textarea id="ev_desc" rows="3"></textarea>
+ <label>Visibility — Draft hole website-e ekdom dekhabe na; Published hole dekhabe, kintu registration shudhu niche deya time-e khulbe</label><select id="ev_pub"><option value="false">Draft / Hidden (website-e nai)</option><option value="true">Published (website-e dekhabe)</option></select>
+ <label>Registration opens (date + time, Asia/Dhaka)</label><input id="ev_open" type="datetime-local">
+ <label>Registration closes (date + time, Asia/Dhaka)</label><input id="ev_close" type="datetime-local">
+ <label>Total capacity (blank = unlimited)</label><input id="ev_cap" type="number">
+ <label>bKash Send Money number</label><input id="ev_bkash">
+ <label>Nagad Send Money number</label><input id="ev_nagad">
+ <label>Payment instructions</label><textarea id="ev_pay" rows="2"></textarea>
+ <label>Start point</label><input id="ev_start"><label>Finish point</label><input id="ev_finish">
+ <label>Water points (route map image-eo details deya jabe)</label><input id="ev_water">
+ <label>Route map image upload (direct — water point shoho map-er chobi)</label><input id="ev_route_file" type="file" accept="image/*"><input type="hidden" id="ev_route_img">
+ <label>Route map link — Google Maps (optional, image na)</label><input id="ev_route" placeholder="https://…">
+ <div id="ev_route_preview"></div>
+ <label><input type="checkbox" id="ev_vol" style="width:auto"> Volunteer applications open — on hole event-ta website-er Volunteer page-er dropdown-e dekhabe (date par hole ar dekhabe na)</label>
+ <div class="pv-wrap"><h3>Live preview — event card + event page (likhte likhtei bodlabe)</h3><div id="evPreview"></div></div>
+ <p><button class="orange" id="ev_save_btn" onclick="saveEvent()">Save event</button> <button class="ghost" onclick="render()">Clear</button></p></div>
+ <div class="card"><h2>Events (${evs.length})</h2>${table(evs,[['Cover',r=>coverThumb(r,r.title)],['Title',r=>'<b>'+esc(r.title)+'</b><br><span class="muted">/event/'+esc(r.slug)+'</span>'],['Date',r=>esc((r.starts_at||'').slice(0,16).replace('T',' '))],['Visibility',r=>pill(r.is_published?'published':'draft')],['Volunteer',r=>pill(r.volunteer_form_enabled?'open':'closed')+` <button class="small ghost" onclick="toggleVolunteer('${r.id}',${r.volunteer_form_enabled?'true':'false'})">${r.volunteer_form_enabled?'Close':'Open'}</button>`],['Reg open',r=>esc((r.registration_open_at||'-').slice(0,16).replace('T',' '))],['Reg close',r=>esc((r.registration_close_at||'-').slice(0,16).replace('T',' '))],['',r=>`<button class="small ghost" onclick="editEvent('${r.id}')">Edit</button> <button class="small ghost" onclick="duplicateEvent('${r.id}')">Duplicate</button> <button class="small ghost" style="border:2px solid #c0392b;color:#c0392b" onclick="deleteEvent('${r.id}')">Delete</button>`]])}
+ <h3>Add category</h3><label>Event</label><select id="cat_ev">${evs.map(e=>`<option value="${e.id}">${esc(e.title)}</option>`).join('')}</select>
+ <label>Name (e.g. 5K)</label><input id="cat_name"><label>Distance km</label><input id="cat_km" type="number" step="0.1">
+ <label>Price (BDT)</label><input id="cat_price" type="number"><label>Capacity</label><input id="cat_cap" type="number">
+ <label>T-shirt image upload (direct file)</label><input id="cat_img_file" type="file" accept="image/*"><div id="cat_img_preview"></div>
+ <input type="hidden" id="cat_img"><label>Sizes (comma)</label><input id="cat_sizes" value="S,M,L,XL,XXL">
+ <label>Bib prefix</label><input id="cat_bib" placeholder="URC">
+ <p><button onclick="saveCat()">Add category</button></p>
+ <h3>Categories (${cats.length})</h3>${table(cats,[['T-shirt',r=>r.tshirt_image_url?`<img class="thumb" src="${esc(r.tshirt_image_url)}" alt="">`:'-'],['Name',r=>esc(r.name)],['km',r=>esc(r.distance_km)],['Price',r=>esc(r.price)],['Capacity',r=>esc(r.capacity)],['',r=>`<button class="small ghost" onclick="delRow('event_categories','${r.id}')">Delete</button>`]])}
+ </div>`;
+ bindEventPreview();bindImgPreview('ev_cover_file','ev_cover_preview','ev_cover');bindImgPreview('cat_img_file','cat_img_preview','cat_img');
+},
+async regs(m){
+ const rows=await q('event_registrations');const evs=await q('events','id,title','starts_at');const name=id=>evs.find(e=>e.id===id)?.title||'';
+ window._regEvs=evs;
+ m.innerHTML=`<div class="card" id="regWrap"><h2>Registrations & bib list (${rows.length})</h2>
+ <div class="reg-tools"><input id="regSearch" type="search" placeholder="Search name, bib, email, phone, transaction…" aria-label="Search registrations">
+ <select id="regEventFilter" aria-label="Filter by event"><option value="">All events</option>${evs.map(e=>`<option value="${esc(e.title)}">${esc(e.title)}</option>`).join('')}</select>
+ <select id="regStatusFilter" aria-label="Filter by status"><option value="">All statuses</option><option>pending</option><option>confirmed</option><option>rejected</option></select></div>
+ <p class="muted" id="regCount"></p><p><button class="ghost" onclick="downloadCsv()">Download CSV (all)</button></p>${table(rows,[['Bib',r=>'<b>'+esc(r.bib_number)+'</b>'],['Name',r=>esc(r.name)+'<br><span class="muted">'+esc(r.email)+'<br>'+esc(r.phone)+'</span>'],['Event',r=>esc(name(r.event_id))],['Size',r=>esc(r.tshirt_size)],['Payment',r=>esc(r.payment_method)+'<br>'+esc(r.transaction_id)],['Status',r=>pill(r.status)],['Kit',r=>r.kit_collected_at?'<b style="color:#087f3f">✓ Kit collected</b><br><span class="muted">'+esc(String(r.kit_collected_at).slice(0,16).replace('T',' '))+'</span><br><button class="small ghost" style="border:2px solid #c0392b;color:#c0392b" onclick="toggleKit(\''+r.id+'\',false)">↩ Undo (not collected)</button>':'<span class="muted">Kit not collected</span><br><button class="small orange" onclick="toggleKit(\''+r.id+'\',true)">✓ Mark Kit Collected</button>'],['QR / Barcode',r=>{const code=r.custom_code||r.qr_token||'';return `<div id="qr_${r.id}"></div><svg id="bc_${r.id}" style="max-width:220px"></svg><div class="muted" style="word-break:break-all">${esc(code)}</div><input id="code_${r.id}" value="${esc(code)}" placeholder="Bottle barcode / EAN likhun"><button class="small" onclick="saveCode('${r.id}')">Save code</button> <button class="small orange" onclick="scanCode('${r.id}')">📷 Camera scan bottle (auto-detect)</button>`}],['Verify',r=>`<button class="small" onclick="setReg('${r.id}','confirmed')">Confirm</button> <button class="small ghost" onclick="setReg('${r.id}','pending')">Pending</button> <button class="small ghost" onclick="setReg('${r.id}','rejected')">Reject</button>`]])}
+ </div>`;window._regs=rows;rows.forEach(r=>{const code=r.custom_code||r.qr_token||'';if(!code)return;const q=document.getElementById('qr_'+r.id);if(q&&window.QRCode)new QRCode(q,{text:code,width:130,height:130});try{JsBarcode('#bc_'+r.id,code,{format:/^\d{13}$/.test(code)?'EAN13':'CODE128',width:1.6,height:55,displayValue:true})}catch(e){}});
+ bindRegFilter();
+},
+
+async photos(m){
+ const evs=await q('events','id,title,slug','starts_at');
+ let existing=[];try{existing=await q('event_photos')}catch(e){}
+ window._photoQueue=window._photoQueue||[];
+ m.innerHTML=`<div class="card"><h2>📘 Import from Facebook post</h2>
+ <p class="muted">Photographer Facebook-e 100–150 photo post korle <b>download korte hobe na</b> — club <b>Page</b>-er post/album-er link ekhane paste korun, event select korun, Import chap din. System sob photo nijer storage + database-e save kore automatic bib OCR chalabe. Ekbare sorboccho 200 photo.</p>
+ <label>Facebook post / album / photo link</label><input id="fb_url" type="url" placeholder="https://www.facebook.com/UnityRunClub/posts/… ba /media/set/?set=a.…">
+ <label>Event</label><select id="fb_ev">${evs.map(e=>`<option value="${e.id}">${esc(e.title)}</option>`).join('')}</select>
+ <p><button class="orange" id="fb_btn" onclick="importFacebook()">⬇ Import photos + bib OCR</button></p>
+ <div id="fb_status" class="muted" style="font-weight:800"></div>
+ <details><summary class="muted"><b>Setup (ekbar) + kon link kaj korbe / korbe na</b></summary>
+ <p class="muted"><b>Kaj korbe:</b> club Facebook <b>Page</b>-er post, album ba photo link (Meta Graph API diye, scraping na).<br>
+ <b>Kaj korbe na:</b> personal profile ba group-er post — Meta-r niyome Graph API segula access korte pare na. Photographer-ke bolun photo gula club Page-e post korte, ba file/Drive diye pathate — niche bulk upload diye ekshathe 200 photo porjonto neya jabe.<br><br>
+ <b>Ekbar setup:</b> 1) developers.facebook.com-e Meta app banan, club Page connect korun. 2) Page access token nin <b>pages_read_engagement</b> permission shoho (long-lived Page token best). 3) Cloudflare Pages project (unity-run-club-main + test) → Settings → Variables and Secrets → secret <b>FB_PAGE_ACCESS_TOKEN</b> bosan. 4) Supabase-e FB_IMPORT_SQL.sql run korun (source/fb_photo_id column + dedupe). Token kokhono website/chat-e dekhano hobe na, sudhu server-e thakbe.</p></details></div>
+ <div class="card"><h2>Event photos — automatic bib detection</h2>
+ <p class="muted"><b>Manual bib lekhar dorkar nai.</b> Ekshathe onek photo select korun — system prottek photo automatic scan (OCR) kore bib number ber kore nijei upload + save kore dibe. Progress niche dekhabe. Bib shamne theke porishkar dekha gele best; dhaka/blurry bib miss hole photo save hobe, pore chaile Edit bibs diye thik korte parben. Face recognition nai — sudhu number.</p>
+ <label>Event</label><select id="ph_ev">${evs.map(e=>`<option value="${e.id}">${esc(e.title)}</option>`).join('')}</select>
+ ${evs.length?'':'<p class="muted">Age Events tab-e ekta event banan.</p>'}
+ <label>Photos — bulk upload (drag-drop ba select, ekbare sorboccho 200)</label>
+ <div id="ph_drop" style="border:2px dashed #9db8a6;border-radius:14px;padding:22px;text-align:center" class="muted">📷 Photo gula ekhane drag kore charun, ba niche select korun</div>
+ <input id="ph_files" type="file" accept="image/*" multiple>
+ <label>ZIP file — ekshathe onek photo (Facebook theke download kore ZIP baniye ekhane din; ekbare 1 ZIP, sorboccho 500 photo)</label>
+ <p class="muted">ZIP browser-ei khulbe — bhitore folder thakleo cholbe. Sudhu JPG/PNG/WebP photo neya hobe; folder, __MACOSX ar onno file automatic bad. Duplicate photo (ek-i naam+size, ba age save kora) skip hobe. Prottek photo niche queue-te giye automatic bib OCR + upload + save hobe, progress summary-te dekhabe. Boro ZIP (200 MB+) hole somoy lagbe — page bondho korben na.</p>
+ <div id="zip_drop" style="border:2px dashed #9db8a6;border-radius:14px;padding:22px;text-align:center" class="muted">🗜️ ZIP file ekhane drag kore charun, ba niche select korun</div>
+ <input id="zip_file" type="file" accept=".zip,application/zip,application/x-zip-compressed">
+ <div id="zip_status" class="muted" style="font-weight:800;margin:10px 0"></div>
+ <div id="ph_summary" class="muted" style="font-weight:800;margin:10px 0"></div>
+ <div id="ph_queue" class="photoq"></div></div>
+ <div class="card"><h2>Saved photos (${existing.length})</h2>${table(existing,[['Photo',r=>`<img class="thumb" src="${esc(r.image_url)}" alt="">`],['Bib numbers',r=>esc((r.bib_numbers||[]).join(', ')||'-')],['Caption',r=>esc(r.caption||'')],['Action',r=>`<button class="small ghost" onclick="editPhotoBibs('${r.id}')">Edit bibs</button> <button class="small ghost" onclick="delRow('event_photos','${r.id}')">Delete</button>`]])}
+ </div>`;
+ window._existingPhotos=existing;
+ const addFiles=fl=>{const imgs=[...fl].filter(f=>f.type.startsWith('image/')).slice(0,200);if(fl.length>200)msg('Ekbare sorboccho 200 photo — prothom 200 neya hoyeche');imgs.forEach(f=>queuePhoto({file:f,preview:URL.createObjectURL(f)}))};
+ document.getElementById('ph_files').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+ const dz=document.getElementById('ph_drop');
+ dz.ondragover=e=>{e.preventDefault();dz.style.background='#e8f3ea'};
+ dz.ondragleave=()=>dz.style.background='';
+ dz.ondrop=e=>{e.preventDefault();dz.style.background='';addFiles(e.dataTransfer.files)};
+ const zf=document.getElementById('zip_file'),zd=document.getElementById('zip_drop');
+ zf.onchange=e=>{if(e.target.files[0])window.handleZipFile(e.target.files[0]);e.target.value=''};
+ zd.ondragover=e=>{e.preventDefault();zd.style.background='#e8f3ea'};
+ zd.ondragleave=()=>zd.style.background='';
+ zd.ondrop=e=>{e.preventDefault();zd.style.background='';const f=[...e.dataTransfer.files].find(x=>/\.zip$/i.test(x.name))||e.dataTransfer.files[0];if(f)window.handleZipFile(f)};
+ drawQueue();
+},
+
+async gallery(m){
+ let rows=[],usingFallback=false;
+ try{rows=await q('gallery_photos')}catch(e){usingFallback=true;rows=await loadGalleryFallback()}
+ window._gallery=rows;window._galleryFallback=usingFallback;
+ m.innerHTML=`<div class="card"><h2>Share Your Run Moments / Gallery Photos</h2>
+ <p class="muted">Ekshathe onek photo select korun — automatic upload + save hobe. Ei photo-gulo website-er home <b>Share Your Run Moments</b> ar <b>Gallery</b> page-e latest first dekhabe. Caption optional.</p>
+ ${usingFallback?'<p class="muted">Note: gallery_photos table ekhono nai, tai photo list site_settings-e save hocche (kaj korbe). GALLERY_SQL.sql run korle proper table-e jabe.</p>':''}
+ <label>Photos (ekshathe onekgulo)</label><input id="gal_files" type="file" accept="image/*" multiple>
+ <label>Caption (optional, sob photo-te lagbe)</label><input id="gal_caption" placeholder="Morning run, Cumilla">
+ <div id="gal_status" class="muted" style="font-weight:800;margin:10px 0"></div></div>
+ <div class="card"><h2>Website-e live photo (${rows.length+1}) — static + uploaded</h2>
+ <div class="photoq"><div class="card"><img src="/assets/hero.webp" alt=""><p class="muted">Cumilla at dawn<br><b>✅ Uploaded / Live</b> (website static photo)</p></div></div>
+ <p class="muted">Facebook group cover ar big Run Together photo website theke remove kora — ekhane dekhabe na.</p></div>
+ <div class="card"><h2>Admin uploaded gallery photos (${rows.length}) — latest first</h2>
+ <div class="photoq">${rows.map(r=>`<div class="card"><img src="${esc(r.image_url)}" alt=""><p class="muted">${esc(r.caption||'Member moment')}<br>${esc((r.created_at||'').slice(0,10))}<br><b>✅ Uploaded / Live</b></p><p><button class="small ghost" onclick="editGalleryCaption('${r.id}')">Edit caption</button> <button class="small ghost" onclick="deleteGalleryPhoto('${r.id}')">Delete</button></p></div>`).join('')||'<p class="muted">Ekhono gallery photo nai.</p>'}</div></div>`;
+ document.getElementById('gal_files').onchange=e=>{uploadGalleryFiles([...e.target.files]);e.target.value=''};
+},
+async members(m){
+ const rows=await q('member_profiles');
+ const typeOf=r=>r.is_core||r.member_type==='core'?'core':(r.status==='approved'||r.member_type==='official'?'official':'public');
+ const label=r=>typeOf(r)==='core'?'Core / Special Member':typeOf(r)==='official'?'Official Member':'Public account';
+ const counts={public:0,official:0,core:0};rows.forEach(r=>counts[typeOf(r)]++);
+ m.innerHTML=`<div class="card"><h2>Members & public accounts (${rows.length})</h2>
+ <p class="muted">Website-e keu account khulle se <b>Public account</b> — official member na, member number/badge/directory/leaderboard pabe na. Apni approve korlei <b>Official Member</b> + URC number. Bishesh sodosso hole <b>Core / Special</b> tick din. URC-0002 reserved — manually bosate chaile number likhe Save.</p>
+ <div class="grid"><div class="card"><div class="num">${counts.public}</div>Public accounts</div><div class="card"><div class="num">${counts.official}</div>Official Members</div><div class="card"><div class="num">${counts.core}</div>Core / Special</div></div>
+ ${table(rows,[['Name',r=>esc(r.display_name)+'<br><span class="muted">'+esc(r.email)+'</span>'],['Type',r=>pill(label(r))+(r.status==='rejected'?'<br>'+pill('rejected'):'')+(r.leaderboard_removed?'<br><span class="pill p">Leaderboard theke sorano (admin)</span>':'')],['Number',r=>`<input id="num_${r.user_id}" value="${esc(r.member_number||'')}" placeholder="URC-0003" style="width:110px">`],['Set type',r=>`<select id="mt_${r.user_id}" style="width:170px"><option value="public" ${typeOf(r)==='public'?'selected':''}>Public account</option><option value="official" ${typeOf(r)==='official'?'selected':''}>Official Member</option><option value="core" ${typeOf(r)==='core'?'selected':''}>Core / Special</option></select><label style="margin:4px 0"><input type="checkbox" id="core_${r.user_id}" ${typeOf(r)==='core'?'checked':''} style="width:auto"> Core flag</label>`],['Action',r=>`<button class="small" onclick="approveMember('${r.user_id}')">Save official</button> <button class="small ghost" onclick="saveMemberType('${r.user_id}')">Save type/number</button> <button class="small ghost" onclick="rejectMember('${r.user_id}')">Reject / Public</button>`]])}
+ </div>`;window._members=rows;
+},
+async strava(m){
+ const profiles=await q('member_profiles');
+ let runs=[],runsError='';
+ try{
+  const {data,error}=await db.from('member_runs')
+   .select('user_id,distance_m,start_date,updated_at,display_name')
+   .order('start_date',{ascending:false}).limit(5000);
+  if(error)throw error; runs=data||[];
+ }catch(e){runsError=e.message||String(e)}
+ let boardIds=new Set(),boardError='';
+ try{
+  const {data,error}=await db.from('leaderboard_monthly')
+   .select('user_id,month').limit(1000);
+  if(error)throw error;
+  (data||[]).forEach(r=>boardIds.add(r.user_id));
+ }catch(e){boardError=e.message||String(e)}
+ const byUser={};
+ runs.forEach(r=>{
+  const u=byUser[r.user_id]||(byUser[r.user_id]={runs:0,total_m:0,lastRun:'',lastSync:''});
+  u.runs++;u.total_m+=Number(r.distance_m)||0;
+  if(r.start_date&&(!u.lastRun||r.start_date>u.lastRun))u.lastRun=r.start_date;
+  const up=r.updated_at||'';
+  if(up&&(!u.lastSync||up>u.lastSync))u.lastSync=up;
+ });
+ const fmtD=v=>v?String(v).slice(0,16).replace('T',' '):'-';
+ const hasCol=profiles.length&&('leaderboard_removed' in profiles[0]);
+ const rows=profiles.slice().sort((a,b)=>
+  ((byUser[b.user_id]?.runs||0)-(byUser[a.user_id]?.runs||0))||
+  String(a.display_name||'').localeCompare(String(b.display_name||'')));
+ const connectedCount=rows.filter(r=>r.strava_athlete_name||r.strava_connected_at||byUser[r.user_id]).length;
+ const removedCount=rows.filter(r=>r.leaderboard_removed).length;
+ m.innerHTML=`<div class="card"><h2>Strava & Leaderboard control</h2>
+ <p class="muted">Niyom: member ekbar Strava connect korlei tar naam <b>leaderboard + Monthly Champion-e sthayi bhabe</b> thakbe — synced run save thakbe, inactive thakleo sorbe na. <b>Shudhu apni (admin) ei panel thekei</b> kono member-ke leaderboard theke sorate ba firiye ante parben; member nije nijeke lukate parbe na. Member jodi <b>Strava-r dike disconnect</b> kore, tahole notun run asha bondho hobe — kintu age sync kora run apni na sorano porjonto leaderboard-e thakbe.</p>
+ ${hasCol?'':'<p class="muted"><b>Ekbar SQL run korte hobe:</b> Remove/Restore kaj korar jonno Supabase SQL Editor-e <b>STRAVA_LEADERBOARD_SQL.sql</b> run korun. Totodin button chaple error dekhabe, kichu bodlabe na.</p>'}
+ ${runsError?`<p class="muted">Synced runs load hoy ni: ${esc(runsError)}</p>`:''}
+ ${boardError?`<p class="muted">Leaderboard load hoy ni: ${esc(boardError)}</p>`:''}
+ <div class="grid"><div class="card"><div class="num">${connectedCount}</div>Strava connected</div><div class="card"><div class="num">${boardIds.size}</div>Leaderboard-e ache</div><div class="card"><div class="num">${removedCount}</div>Admin soriyechen</div></div>
+ ${table(rows,[
+  ['Member',r=>'<b>'+esc(r.display_name||'(name nai)')+'</b><br><span class="muted">'+esc(r.email||'')+(r.member_number?'<br>'+esc('URC-'+String(r.member_number).replace(/\D/g,'').padStart(4,'0')):'')+'</span>'],
+  ['Strava',r=>{const u=byUser[r.user_id];const conn=r.strava_athlete_name||r.strava_connected_at||u;
+    if(!conn)return '<span class="muted">Connect kore ni</span>';
+    return '<b>Connected \u2713</b>'+(r.strava_athlete_name?'<br>'+esc(r.strava_athlete_name):'')+
+     '<br><span class="muted">Connect: '+esc(fmtD(r.strava_connected_at))+
+     '<br>Last sync: '+esc(fmtD(r.strava_last_sync_at||(u&&u.lastSync)))+
+     '<br>Synced runs: '+(u?u.runs:0)+' \u00b7 '+((u?u.total_m:0)/1000).toFixed(1)+' km'+
+     '<br>Last run: '+esc(fmtD(u&&u.lastRun))+'</span>'}],
+  ['Leaderboard',r=>r.leaderboard_removed
+    ?'<span class="pill p">Sorano hoyeche (admin)</span>'+(r.leaderboard_removed_at?'<br><span class="muted">'+esc(fmtD(r.leaderboard_removed_at))+'</span>':'')
+    :(boardIds.has(r.user_id)?'<b>Leaderboard-e ache \u2713</b>':'<span class="muted">Ekhono synced run nai</span>')],
+  ['Admin control',r=>r.leaderboard_removed
+    ?`<button class="small orange" onclick="setLeaderboardRemoved('${r.user_id}',false)">Restore to leaderboard</button>`
+    :`<button class="small danger" onclick="setLeaderboardRemoved('${r.user_id}',true)">Remove from leaderboard</button>`]
+ ])}
+ </div>`;window._stravaMembers=rows;
+},
+async races(m){const rows=await q('race_calendar');window._races=rows;
+ m.innerHTML=`<div class="card"><h2>Add / edit race calendar entry</h2><input type="hidden" id="rc_id">
+ <label>Race name *</label><input id="rc_name"><label>Date *</label><input id="rc_date" type="date">
+ <label>Place *</label><input id="rc_place"><label>Distance</label><input id="rc_distance" placeholder="10K / Half Marathon">
+ <label>Organizer</label><input id="rc_organizer">
+ <label>Cover photo upload (image file only — Save chaplei storage-e upload hoye race-er shathe save hobe)</label><input id="rc_cover_file" type="file" accept="image/*"><input type="hidden" id="rc_cover"><div id="rc_cover_preview"></div><label>Registration URL</label><input id="rc_url" placeholder="https://">
+ <label>Description</label><textarea id="rc_desc" rows="3"></textarea>
+ <label>Submitter name</label><input id="rc_by" value="The Unity Run Club">
+ <label>Status</label><select id="rc_status"><option value="approved">Approved (website-e dekhabe)</option><option value="pending">Pending</option><option value="rejected">Rejected</option></select>
+ <p><button class="orange" id="rc_save_btn" onclick="saveRace()">Save race</button> <button class="ghost" onclick="render()">Clear</button></p></div>
+ <div class="card"><h2>Race calendar (${rows.length})</h2>${table(rows,[['Cover',r=>coverThumb(r,r.name)],['Race',r=>'<b>'+esc(r.name)+'</b><br>'+esc(r.race_date)+' · '+esc(r.place)+'<br><span class="muted">'+esc(r.distance||'')+' '+esc(r.organizer||'')+'</span>'],['By',r=>esc(r.submitter_name)],['Status',r=>pill(r.status)],['Action',r=>`<button class="small ghost" onclick="editRace('${r.id}')">Edit</button> <button class="small" onclick="setStatus('race_calendar','${r.id}','approved')">Approve</button> <button class="small ghost" onclick="setStatus('race_calendar','${r.id}','rejected')">Reject</button> <button class="small danger" onclick="deleteRace('${r.id}')">Delete</button>`]])}
+ </div>`;bindImgPreview('rc_cover_file','rc_cover_preview','rc_cover')},
+async blog(m){const rows=await q('blog_posts');window._blog=rows;
+ let writingOn=true;try{const {data}=await db.from('site_settings').select('*').eq('key','public_writing_enabled').maybeSingle();writingOn=!data||data.value!=='false'}catch(e){}
+ const pending=rows.filter(r=>r.status==='pending').length;
+ m.innerHTML=`<div class="card"><h2>Member news review — approve / decline (${pending} pending)</h2>
+ <p class="muted">Public website theke member-ra <b>Write news</b> diye pathale ekhane <b>pending</b> hoye ashbe. <b>Approve</b> korle News page-e live hobe shareable link shoho (<b>/news/headline-id</b>). <b>Decline</b> korte hole karon (reason) likhte hobe — karon-ta lekhok-ke email-e pathanor chesta hobe (email setup thakle) ar ekhane save thakbe.</p>
+ <p><b>Public writing:</b> ${writingOn?'ON — member-ra news likhte parche':'OFF — website-e Write news bondho'}
+ <button class="small ${writingOn?'danger':'orange'}" onclick="setPublicWriting(${writingOn?'false':'true'})">${writingOn?'Turn OFF public writing':'Turn ON public writing'}</button></p></div>
+ <div class="card"><h2>Add / edit blog post</h2><input type="hidden" id="bl_id"><input type="hidden" id="bl_slug">
+ <label>Title *</label><input id="bl_title"><label>Author name</label><input id="bl_author" value="The Unity Run Club">
+ <label>Author member number (optional, URC-0001 format)</label><input id="bl_num" placeholder="URC-0001">
+ <label>Cover image upload</label><input id="bl_img_file" type="file" accept="image/*"><input type="hidden" id="bl_img"><div id="bl_img_preview"></div>
+ <label>Post body *</label><textarea id="bl_body" rows="7"></textarea>
+ <label>Status</label><select id="bl_status"><option value="approved">Approved (website-e dekhabe)</option><option value="pending">Pending</option><option value="rejected">Rejected</option></select>
+ <p><button class="orange" onclick="saveBlog()">Save post</button> <button class="ghost" onclick="render()">Clear</button></p></div>
+ <div class="card"><h2>Blog posts (${rows.length})</h2>${table(rows,[['Post',r=>'<b>'+esc(r.title)+'</b><br><span class="muted">'+esc((r.body||'').replace(/<[^>]+>/g,' ').slice(0,160))+'…</span>'+(r.status==='approved'?'<br><span class="muted">/news/'+esc(String(r.title||'news').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''))+'-'+esc(String(r.id||'').slice(0,6))+'</span>':'')],['Author',r=>esc(r.author_name)+' '+esc(r.author_member_number||'')+(r.author_email?'<br><span class="muted">'+esc(r.author_email)+'</span>':'')],['Status',r=>pill(r.status||'no status — not public')+(r.decline_reason?'<br><span class="muted">Reason: '+esc(r.decline_reason)+'</span>':'')],['Action',r=>`<button class="small ghost" onclick="editBlog('${r.id}')">Edit</button> <button class="small" onclick="approveBlog('${r.id}')">Approve</button><br><input id="reason_${r.id}" placeholder="Decline reason (required)" style="margin:6px 0;min-width:190px"><br><button class="small danger" onclick="declineBlog('${r.id}')">Decline with reason</button> <button class="small ghost" onclick="delRow('blog_posts','${r.id}')">Delete</button>`]])}
+ </div>`;bindImgPreview('bl_img_file','bl_img_preview','bl_img')},
+async sponsors(m){const rows=await q('sponsor_applications');window._sponsors=rows;
+ const formRows=rows.filter(r=>/^(Contact:|Event interest:|Volunteer:|Add a race:)/.test(r.company||r.company_name||''));const evs=await q('events','id,title','starts_at');let evSp=[];try{evSp=await q('event_sponsors')}catch(e){}window._evSponsors=evSp;const evName=id=>evs.find(e=>e.id===id)?.title||'';
+ m.innerHTML=`<div class="card"><h2>Add / edit sponsor</h2><input type="hidden" id="sp_id">
+ <label>Company *</label><input id="sp_company"><label>Contact person *</label><input id="sp_person">
+ <label>Email *</label><input id="sp_email" type="email"><label>Phone</label><input id="sp_phone">
+ <label>Interest / package</label><input id="sp_interest" placeholder="Title Partner / In-kind support">
+ <label>Message / note</label><textarea id="sp_message" rows="3"></textarea>
+ <label>Status</label><select id="sp_status"><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option></select>
+ <p><button class="orange" onclick="saveSponsor()">Save sponsor</button> <button class="ghost" onclick="render()">Clear</button></p></div>
+ <div class="card"><h2>Sponsors (${rows.length})</h2>${table(rows,[['Company',r=>'<b>'+esc(r.company)+'</b><br>'+esc(r.contact_person)+'<br><span class="muted">'+esc(r.email)+' '+esc(r.phone||'')+'</span>'],['Interest',r=>esc(r.interest)+'<br><span class="muted">'+esc(r.message||'')+'</span>'],['Status',r=>pill(r.status)],['Action',r=>`<button class="small ghost" onclick="editSponsor('${r.id}')">Edit</button> <button class="small ghost" onclick="setStatus('sponsor_applications','${r.id}','contacted')">Contacted</button> <button class="small ghost" onclick="setStatus('sponsor_applications','${r.id}','closed')">Closed</button> <button class="small ghost" onclick="delRow('sponsor_applications','${r.id}')">Delete</button>`]])}
+ </div><div class="card"><h2>Website forms inbox (${formRows.length})</h2>
+ <p class="muted">Website-er Contact, Event interest, Volunteer ar Add-a-race form ekhane online ashe — user email pathay na. Sponsor application-o nichei ache.</p>
+ ${formRows.length?table(formRows,[['Type / subject',r=>'<b>'+esc(r.company||r.company_name)+'</b>'],['From',r=>esc(r.contact_name||r.contact_person)+'<br><span class="muted">'+esc(r.email)+'<br>'+esc(r.phone||'')+'</span>'],['Message',r=>esc(r.message||'')],['Status',r=>pill(r.status)],['Action',r=>`<button class="small" onclick="setStatus('sponsor_applications','${r.id}','approved')">Mark done</button>`]]):'<p class="muted">Ekhono kono form ashe ni.</p>'}</div>
+ <div class="card"><h2>Event sponsor logos (website-e dekhabe)</h2>
+ <label>Event</label><select id="es_ev">${evs.map(e=>`<option value="${e.id}">${esc(e.title)}</option>`).join('')}</select>
+ <label>Sponsor name *</label><input id="es_name"><label>Tier</label><input id="es_tier" placeholder="Title Partner / Official Partner">
+ <label>Logo upload</label><input id="es_logo_file" type="file" accept="image/*"><div id="es_logo_preview"></div>
+ <label>Website link (optional)</label><input id="es_web" placeholder="https://">
+ <p><button class="orange" onclick="saveEventSponsor()">Save sponsor logo</button></p>
+ ${table(evSp,[['Logo',r=>r.logo_url?`<img class="thumb" src="${esc(r.logo_url)}" alt="">`:'-'],['Sponsor',r=>'<b>'+esc(r.name)+'</b><br><span class="muted">'+esc(evName(r.event_id))+' · '+esc(r.tier||'')+'</span>'],['Action',r=>`<button class="small ghost" onclick="delRow('event_sponsors','${r.id}')">Delete</button>`]])}
+ </div>`;bindImgPreview('es_logo_file','es_logo_preview')},
+async jersey(m){const rows=await q('jersey_notify');window._jersey=rows;
+ m.innerHTML=`<div class="card"><h2>Add / edit jersey notify contact</h2><input type="hidden" id="jn_id">
+ <label>Name *</label><input id="jn_name"><label>Email</label><input id="jn_email" type="email">
+ <label>WhatsApp / phone</label><input id="jn_whatsapp" placeholder="01XXXXXXXXX">
+ <p class="muted">Email ba WhatsApp — ontoto ekta lagbe.</p>
+ <label>Status</label><select id="jn_status"><option value="waiting">Waiting</option><option value="notified">Notified</option></select>
+ <p><button class="orange" onclick="saveJersey()">Save contact</button> <button class="ghost" onclick="render()">Clear</button></p></div>
+ <div class="card"><h2>Jersey notify list (${rows.length})</h2>${table(rows,[['Name',r=>esc(r.name)],['Contact',r=>esc(r.email||'')+'<br>'+esc(r.whatsapp||'')],['Status',r=>pill(r.status)],['Action',r=>`<button class="small ghost" onclick="editJersey('${r.id}')">Edit</button> <button class="small ghost" onclick="setStatus('jersey_notify','${r.id}','notified')">Mark notified</button> <button class="small ghost" onclick="delRow('jersey_notify','${r.id}')">Delete</button>`]])}
+ </div>`},
+async vols(m){const rows=await q('event_volunteers');const evs=await q('events','id,title','starts_at');window._vols=rows;window._volEvs=evs;
+ const evName=id=>evs.find(e=>e.id===id)?.title||'';
+ m.innerHTML=`<div class="card"><h2>Volunteer applications</h2><p class="muted">Website-e alada Volunteer page ache (Apply for Volunteer). Kon event-er jonno volunteer neya hobe seta Events tab-e prottek event-er <b>Volunteer applications open</b> toggle diye thik korun — open + date baki thaklei event-ta oi page-er dropdown-e dekhabe. Niche sob application, chaile haateo add/edit kora jabe.</p></div><div class="card"><h2>Add / edit volunteer</h2><input type="hidden" id="vo_id">
+ <label>Event *</label><select id="vo_event">${evs.map(e=>`<option value="${e.id}">${esc(e.title)}</option>`).join('')}</select>
+ ${evs.length?'':'<p class="muted">Age Events tab-e ekta event banan — volunteer event-er shathe jukto thake.</p>'}
+ <label>Name *</label><input id="vo_name"><label>Phone *</label><input id="vo_phone">
+ <label>Email</label><input id="vo_email" type="email"><label>Role</label><input id="vo_role" placeholder="Water point / Bib collection">
+ <label>Note</label><textarea id="vo_note" rows="2"></textarea>
+ <p><button class="orange" onclick="saveVolunteer()">Save volunteer</button> <button class="ghost" onclick="render()">Clear</button></p></div>
+ <div class="card"><h2>Volunteers (${rows.length})</h2>${table(rows,[['Name',r=>esc(r.name)],['Event',r=>esc(evName(r.event_id))],['Contact',r=>esc(r.phone)+'<br>'+esc(r.email||'')],['Role',r=>esc(r.role)+'<br><span class="muted">'+esc(r.note||'')+'</span>'],['Action',r=>`<button class="small ghost" onclick="editVolunteer('${r.id}')">Edit</button> <button class="small ghost" onclick="delRow('event_volunteers','${r.id}')">Delete</button>`]])}
+ </div>`}
+};
+
+/* ---- Bib-number OCR (Tesseract.js, free, runs in admin browser) ---- */
+let _ocrWorker=null;
+function loadScript(src){return new Promise((res,rej)=>{const el=document.createElement('script');el.src=src;el.onload=res;el.onerror=rej;document.head.appendChild(el)})}
+async function ocrWorker(){
+ if(_ocrWorker)return _ocrWorker;
+ if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+ _ocrWorker=await Tesseract.createWorker('eng');
+ await _ocrWorker.setParameters({tessedit_pageseg_mode:'11',tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-'});
+ return _ocrWorker;
+}
+function extractBibs(text){
+ const found=[];const seen=new Set();
+ const re=/(?:^|[^A-Z0-9])([A-Z]{2,5}[- ]\d{2,6}|[A-Z]{1,5}-\d{2,6}|\d{2,6})(?![0-9])/g;let mm;
+ const up=String(text||'').toUpperCase();
+ while((mm=re.exec(up))){
+   let tok=mm[1].replace(/\s+/g,'-');
+   const digits=tok.replace(/\D/g,'');
+   if(digits.length<2||digits.length>6)continue;
+   if(seen.has(tok))continue;seen.add(tok);found.push(tok);
+ }
+ return found.sort((a,b)=>(/[A-Z]/.test(b)-/[A-Z]/.test(a))||(b.replace(/\D/g,'').length-a.replace(/\D/g,'').length)).slice(0,8);
+}
+async function preprocess(src){
+ return new Promise((res,rej)=>{
+  const img=new Image();img.crossOrigin='anonymous';
+  img.onload=()=>{try{
+    const scale=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));
+    const c=document.createElement('canvas');
+    c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);
+    const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);
+    const d=x.getImageData(0,0,c.width,c.height),px=d.data;
+    for(let i=0;i<px.length;i+=4){let g=0.299*px[i]+0.587*px[i+1]+0.114*px[i+2];g=Math.max(0,Math.min(255,(g-128)*1.35+128));px[i]=px[i+1]=px[i+2]=g}
+    x.putImageData(d,0,0);res(c);
+  }catch(e){res(src)}};
+  img.onerror=()=>res(src);img.src=src;
+ });
+}
+async function detectBibs(item){
+ item.status='Bib number porchi… (OCR)';drawQueue();
+ try{
+  const w=await ocrWorker();
+  const input=await preprocess(item.preview);
+  const {data}=await w.recognize(input);
+  item.candidates=extractBibs(data.text);
+  item.bibs=item.candidates.slice(0,3);
+  item.status=item.candidates.length?('Detect hoyeche: '+item.candidates.join(', ')+' — auto save hocche…'):'Kono bib number detect hoy nai — tobuo photo auto save hocche';
+ }catch(e){item.candidates=[];item.bibs=[];item.status='OCR choleni ('+(e.message||e)+') — photo auto save hocche'}
+ drawQueue();
+}
+let _photoChain=Promise.resolve();
+function queuePhoto(item){
+ item.bibs=[];item.candidates=[];item.caption='';item.state='waiting';item.status='Queue-te ache — automatic scan hobe';
+ item.eventId=item.eventId||document.getElementById('ph_ev')?.value||'';
+ window._photoQueue.push(item);drawQueue();
+ _photoChain=_photoChain.then(()=>processPhoto(item)).catch(()=>{});
+}
+async function processPhoto(item){
+ if(item.state==='saved'||item.state==='failed')return;
+ item.state='scanning';await detectBibs(item);
+ item.state='saving';item.status=(item.bibs.length?('Bib: '+item.bibs.join(', ')):'Bib detect hoy nai')+' — upload/save hocche…';drawQueue();
+ try{
+  if(!item.eventId)throw new Error('Age ekta event select korun');
+  let url=item.url||'';
+  if(item.file){
+    const safe=item.file.name.replace(/[^a-zA-Z0-9._-]+/g,'-');
+    const path=item.eventId+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'-'+safe;
+    const up=await db.storage.from('event-photos').upload(path,item.file,{contentType:item.file.type||'image/jpeg'});
+    if(up.error)throw up.error;
+    url=db.storage.from('event-photos').getPublicUrl(path).data.publicUrl;
+  }
+  const bibs=[...new Set((item.bibs||[]).map(x=>String(x).trim().toUpperCase()).filter(Boolean))];
+  if(item.savedId){ /* Facebook import: photo already saved, only bib numbers update */
+    const {error}=await db.from('event_photos').update({bib_numbers:bibs}).eq('id',item.savedId);
+    if(error)throw error;
+    item.state='saved';item.savedUrl=url;
+    item.status=bibs.length?('✅ Facebook theke save + Bib: '+bibs.join(', ')):'✅ Facebook theke save hoyeche — bib detect hoy nai (chaile pore Edit bibs)';
+    drawQueue();updatePhotoSummary(true);return;
+  }
+  const {data,error}=await db.from('event_photos').insert({event_id:item.eventId,image_url:url,caption:item.caption||null,bib_numbers:bibs}).select().single();
+  if(error)throw error;
+  item.savedId=data?.id;item.savedUrl=url;item.state='saved';
+  item.status=bibs.length?('✅ Save hoyeche — Bib: '+bibs.join(', ')):'✅ Save hoyeche — bib detect hoy nai (chaile pore Edit bibs)';
+  if(window._existingPhotos&&data)window._existingPhotos.unshift(data);
+ }catch(e){item.state='failed';item.status='❌ Save hoy ni: '+(e.message||e)}
+ drawQueue();updatePhotoSummary(true);
+}
+function updatePhotoSummary(maybeDone){
+ const q=window._photoQueue||[];const el=document.getElementById('ph_summary');if(!el)return;
+ if(!q.length){el.textContent='';return}
+ const saved=q.filter(x=>x.state==='saved'),det=saved.filter(x=>x.bibs.length),nodet=saved.filter(x=>!x.bibs.length),fail=q.filter(x=>x.state==='failed'),busy=q.length-saved.length-fail.length;
+ el.textContent=`Mot ${q.length} photo · Save hoyeche ${saved.length} (bib detect ${det.length}, bib detect hoy nai ${nodet.length})`+(fail.length?` · Fail ${fail.length}`:'')+(busy?` · Cholche ${busy}…`:' · ✅ Sob sesh');
+}
+function drawQueue(){
+ if(window._suspendQueueDraw)return;
+ const box=document.getElementById('ph_queue');if(!box)return;
+ const queue=window._photoQueue||[];
+ updatePhotoSummary();
+ box.innerHTML=queue.map((it,i)=>`<div class="card"><img src="${esc(it.preview)}" alt="">
+  <p class="muted"><b>${i+1}/${queue.length}</b> · ${esc(it.status||'')}</p>
+  <div>${(it.bibs||[]).map(c=>`<span class="chip on">${esc(c)}</span>`).join('')}</div>
+  ${it.state==='failed'?`<p><button class="small" onclick="retryPhoto(${i})">Abar try korun</button></p>`:''}
+  <details><summary class="muted">Optional: nije thik korte chaile</summary>
+  <label>Bib numbers (comma diye)</label><input value="${esc(it.bibs.join(', '))}" oninput="setBibs(${i},this.value)" placeholder="URC-1023, 2045">
+  ${it.state==='saved'?`<p><button class="small ghost" onclick="savePhotoBibs(${i})">Ei bib save korun</button></p>`:''}
+  </details></div>`).join('');
+}
+window.toggleBib=(i,c)=>{const it=window._photoQueue[i];it.bibs=it.bibs.includes(c)?it.bibs.filter(x=>x!==c):it.bibs.concat(c);drawQueue()};
+window.setBibs=(i,v)=>{window._photoQueue[i].bibs=v.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean)};
+window.savePhotos=async()=>{(window._photoQueue||[]).filter(x=>x.state!=='saved').forEach(x=>{x.state='waiting';_photoChain=_photoChain.then(()=>processPhoto(x)).catch(()=>{})})};
+window.retryPhoto=i=>{const it=window._photoQueue[i];it.state='waiting';it.eventId=document.getElementById('ph_ev')?.value||it.eventId;_photoChain=_photoChain.then(()=>processPhoto(it)).catch(()=>{});drawQueue()};
+window.savePhotoBibs=async i=>{const it=window._photoQueue[i];if(!it.savedId)return;const bibs=[...new Set(it.bibs.map(x=>String(x).trim().toUpperCase()).filter(Boolean))];const {error}=await db.from('event_photos').update({bib_numbers:bibs}).eq('id',it.savedId);if(error)err(error);else{it.bibs=bibs;it.status='✅ Save hoyeche — Bib: '+bibs.join(', ');msg('Bib numbers saved');drawQueue()}};
+
+/* ---- Facebook Page photo import (worker /api/fb-import, Graph API) ---- */
+window.importFacebook=async()=>{
+ const st=document.getElementById('fb_status'),btn=document.getElementById('fb_btn');
+ const url=(document.getElementById('fb_url').value||'').trim();
+ const eventId=document.getElementById('fb_ev')?.value||'';
+ if(!url)return st.textContent='Age Facebook post/album link paste korun.';
+ if(!eventId)return st.textContent='Age ekta event select korun (Events tab-e event banan).';
+ btn.disabled=true;
+ try{
+  const {data}=await db.auth.getSession();const token=data.session?.access_token||'';
+  let cursor='',total=0,skipped=0,failed=0,guard=0;
+  while(guard++<15){
+   st.textContent=`Import cholche… ${total} photo save hoyeche${skipped?`, ${skipped} duplicate skip`:''} (batch ${guard})`;
+   const r=await fetch('/api/fb-import',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+     body:JSON.stringify({url,event_id:eventId,cursor,limit:20})});
+   const d=await r.json().catch(()=>({}));
+   if(!r.ok){
+     if(d.error==='fb_token_not_configured')throw new Error('Setup baki: Cloudflare-e FB_PAGE_ACCESS_TOKEN secret bosate hobe — upore "Setup (ekbar)" khule step gula dekhun.');
+     if(d.error==='fb_personal_or_group')throw new Error('Eta personal profile/group post — Meta Graph API diye ana jay na. Photographer-ke club Page-e post korte bolun, ba file niye niche bulk upload korun.');
+     throw new Error(d.detail||d.error||('Import fail ('+r.status+')'));
+   }
+   (d.imported||[]).forEach(p=>queuePhoto({preview:p.image_url,url:p.image_url,savedId:p.id,eventId}));
+   total+=(d.imported||[]).length;skipped+=d.skipped||0;failed+=d.failed||0;
+   cursor=d.next_cursor||'';
+   if(!cursor)break;
+  }
+  st.textContent=`✅ Import sesh: ${total} notun photo save, ${skipped} duplicate skip${failed?`, ${failed} fail`:''}. Niche prottek photo-r bib OCR cholche — summary-te detect/undetect count dekhabe.`;
+ }catch(e){st.textContent='❌ '+e.message}
+ btn.disabled=false;
+};
+/* ---- ZIP photo upload: unzip in browser (JSZip lazy), then existing OCR queue ---- */
+window.handleZipFile=async file=>{
+ const st=document.getElementById('zip_status');
+ const say=t=>{if(st)st.textContent=t};
+ if(!file)return;
+ if(!/\.zip$/i.test(file.name))return say('❌ Sudhu .zip file din — photo gula ZIP kore ekhane upload korun.');
+ const eventId=document.getElementById('ph_ev')?.value||'';
+ if(!eventId)return say('❌ Age upore ekta event select korun (Events tab-e event banan).');
+ const MB=1024*1024;
+ if(file.size>500*MB)return say('❌ ZIP 500 MB-er beshi — choto choto ZIP kore vag kore din (ekbare sorboccho 500 photo).');
+ try{
+  say('ZIP khulchi…'+(file.size>200*MB?' (boro ZIP, ektu somoy lagbe — page bondho korben na)':''));
+  if(!window.JSZip)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+  const zip=await JSZip.loadAsync(file);
+  const types={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};
+  let entries=Object.values(zip.files).filter(en=>{
+   if(en.dir)return false;
+   const parts=en.name.split('/');
+   if(parts.includes('__MACOSX'))return false;
+   const base=parts[parts.length-1];
+   if(!base||base.startsWith('.'))return false;
+   const ext=(base.split('.').pop()||'').toLowerCase();
+   return !!types[ext];
+  });
+  if(!entries.length)return say('❌ ZIP-er bhitore kono JPG/PNG/WebP photo pawa jay ni.');
+  let over=0;
+  if(entries.length>500){over=entries.length-500;entries=entries.slice(0,500)}
+  const seen=new Set((window._photoQueue||[]).filter(x=>x.file).map(x=>x.file.name.toLowerCase()+'|'+x.file.size));
+  const savedUrls=(window._existingPhotos||[]).filter(r=>!r.event_id||r.event_id===eventId).map(r=>String(r.image_url||'').toLowerCase());
+  let added=0,dupe=0,big=0,failed=0;
+  window._suspendQueueDraw=true;
+  try{
+   for(let i=0;i<entries.length;i++){
+    const en=entries[i],base=en.name.split('/').pop();
+    const ext=(base.split('.').pop()||'').toLowerCase();
+    if(i%10===0||i===entries.length-1)say(`ZIP theke photo ber hocche ${i+1}/${entries.length}… queue-te jog hoyeche ${added}`);
+    try{
+     const blob=await en.async('blob');
+     if(blob.size>15*MB){big++;continue}
+     const key=base.toLowerCase()+'|'+blob.size;
+     const safe=base.replace(/[^a-zA-Z0-9._-]+/g,'-').toLowerCase();
+     if(seen.has(key)||savedUrls.some(u=>u.includes('-'+safe))){dupe++;continue}
+     seen.add(key);
+     const f=new File([blob],base,{type:types[ext]});
+     queuePhoto({file:f,preview:URL.createObjectURL(f),eventId});
+     added++;
+    }catch(e){failed++}
+   }
+  }finally{window._suspendQueueDraw=false;drawQueue()}
+  say(`✅ ZIP khola sesh: ${added} photo queue-te geche — niche automatic bib OCR + upload + save cholche, progress summary-te dekhun.`+(dupe?` ${dupe} duplicate skip.`:'')+(big?` ${big} photo 15 MB-er beshi bole skip.`:'')+(failed?` ${failed} photo ber kora jay ni.`:'')+(over?` ⚠️ ZIP-e 500-er beshi photo chilo — baki ${over} neya hoy ni, alada ZIP-e din.`:''));
+ }catch(e){window._suspendQueueDraw=false;say('❌ ZIP khola jay ni: '+(e.message||e)+' — file-ta thik ZIP kina check korun.')}
+};
+window.editPhotoBibs=async id=>{
+ const row=(window._existingPhotos||[]).find(r=>r.id===id);
+ const v=prompt('Bib numbers (comma diye):',(row?.bib_numbers||[]).join(', '));
+ if(v===null)return;
+ const bibs=v.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean);
+ const {error}=await db.from('event_photos').update({bib_numbers:bibs}).eq('id',id);
+ error?err(error):(msg('Bib numbers saved'),render());
+};
+
+
+async function loadGalleryFallback(){
+ try{const {data}=await db.from('site_settings').select('*').eq('key','gallery_photos').maybeSingle();return JSON.parse(data?.value||'[]')}catch(e){return[]}
+}
+async function saveGalleryFallback(rows){
+ const {error}=await db.from('site_settings').upsert({key:'gallery_photos',value:JSON.stringify(rows),updated_at:new Date().toISOString()});
+ if(error)throw error;
+}
+async function insertGalleryPhoto(image_url,caption){
+ if(!window._galleryFallback){
+   const {data,error}=await db.from('gallery_photos').insert({image_url,caption:caption||null}).select().single();
+   if(!error)return data;
+   if(!/gallery_photos|relation|schema cache|does not exist/i.test(error.message||''))throw error;
+   window._galleryFallback=true;
+ }
+ const row={id:'g'+Date.now()+Math.random().toString(36).slice(2,8),image_url,caption:caption||null,created_at:new Date().toISOString()};
+ const rows=[row,...(window._gallery||[])];await saveGalleryFallback(rows);window._gallery=rows;return row;
+}
+window.uploadGalleryFiles=async files=>{
+ if(!files.length)return;
+ const caption=document.getElementById('gal_caption')?.value.trim()||'';
+ const st=document.getElementById('gal_status');let done=0,fail=0;
+ for(const f of files){
+   if(st)st.textContent=`Upload hocche ${done+fail+1}/${files.length}…`;
+   try{
+     if(f.size>12*1024*1024)throw new Error('12 MB-er beshi: '+f.name);
+     const path='gallery/'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'-'+f.name.replace(/[^a-zA-Z0-9._-]+/g,'-');
+     const up=await db.storage.from('event-photos').upload(path,f,{contentType:f.type||'image/jpeg'});
+     if(up.error)throw up.error;
+     const url=db.storage.from('event-photos').getPublicUrl(path).data.publicUrl;
+     await insertGalleryPhoto(url,caption);done++;
+   }catch(e){fail++;msg('Fail: '+(e.message||e))}
+ }
+ msg(`Gallery-te ${done} photo save hoyeche`+(fail?`, ${fail} fail`:''));render();
+};
+window.editGalleryCaption=async id=>{
+ const row=(window._gallery||[]).find(r=>r.id===id);const v=prompt('Caption:',row?.caption||'');if(v===null)return;
+ try{
+   if(window._galleryFallback){const rows=(window._gallery||[]).map(r=>r.id===id?{...r,caption:v||null}:r);await saveGalleryFallback(rows)}
+   else{const {error}=await db.from('gallery_photos').update({caption:v||null}).eq('id',id);if(error)throw error}
+   msg('Caption saved');render();
+ }catch(e){err(e)}
+};
+window.deleteGalleryPhoto=async id=>{
+ if(!(await confirmDialog('Gallery photo delete korben?','Ei gallery photo delete hobe — website thekeo shore jabe. Undo kora jabe na.','Delete'))){msg('Delete cancel kora hoyeche');return}
+ try{
+   if(window._galleryFallback){await saveGalleryFallback((window._gallery||[]).filter(r=>r.id!==id))}
+   else{const {data,error}=await db.from('gallery_photos').delete().eq('id',id).select();if(error)throw error;
+     if(!data||!data.length){msg('Delete hoy ni — permission (RLS delete policy) block koreche ba photo-ta agei nai.','bad');render();return}}
+   msg('Deleted: gallery photo','ok');render();
+ }catch(e){err(e);render()}
+};
+window.setTheme=async k=>{const {error}=await db.from('site_settings').upsert({key:'active_theme',value:k,updated_at:new Date().toISOString()});error?err(error):(msg('Theme on: '+k),render())};
+window.setStatus=async(t,id,s)=>{
+ let res=await db.from(t).update({status:s,reviewed_at:new Date().toISOString()}).eq('id',id).select();
+ if(res.error&&missingColumn(res.error,{reviewed_at:1}))
+  res=await db.from(t).update({status:s}).eq('id',id).select();
+ if(res.error)return err(res.error);
+ if(!res.data||!res.data.length)return msg('Status change hoy ni — permission (RLS) block koreche ba row-ta nai.','bad'),render();
+ msg('Done: '+s,'ok');render();
+};
+window.setPublicWriting=async(on)=>{
+ const {error}=await db.from('site_settings').upsert({key:'public_writing_enabled',value:on?'true':'false',updated_at:new Date().toISOString()});
+ error?err(error):(msg('Public writing '+(on?'ON':'OFF')+' ✓ Website-e apply hobe'),render());
+};
+async function blogReview(id,status,reason){
+ const row=(window._blog||[]).find(x=>x.id===id)||{};
+ let payload={status,reviewed_at:new Date().toISOString()};
+ if(status==='rejected')payload.decline_reason=reason;
+ if(status==='approved')payload.decline_reason=null;
+ let res=await db.from('blog_posts').update(payload).eq('id',id).select();
+ if(res.error&&missingColumn(res.error,payload)){
+   /* decline_reason / reviewed_at column na thakle status-ta ontoto save kori,
+      ar admin-ke SQL-er kotha porishkar boli. */
+   res=await db.from('blog_posts').update({status}).eq('id',id).select();
+   if(!res.error)msg('Status save hoyeche, kintu decline reason save hoy ni — Supabase-e blog_posts approve SQL (status, decline_reason, author_email, reviewed_at column) run korte hobe.','bad');
+ }
+ if(res.error)return err(res.error);
+ if(!res.data||!res.data.length)return msg('Change hoy ni — permission (RLS) block koreche ba row-ta nai.','bad'),render();
+ const slug=String(row.title||'news').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')+'-'+String(id).slice(0,6);
+ if(row.author_email){
+   try{
+     const sess=await db.auth.getSession();
+     const token=sess&&sess.data&&sess.data.session?sess.data.session.access_token:'';
+     const r=await fetch('/api/confirm-email',{method:'POST',
+       headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+       body:JSON.stringify({kind:status==='approved'?'news-approved':'news-declined',post_id:id})});
+     const d=await r.json().catch(()=>({}));
+     msg(status==='approved'?'News approved ✓ Live: /news/'+slug:'News declined ✓ Reason save hoyeche'+(d.sent?' · lekhok-ke email geche ✓':' · email setup na thakay email jay ni'),d.sent||status==='approved'?'ok':'bad');
+   }catch(e){msg('Status save hoyeche, email pathano jay ni.','bad')}
+ }else{
+   msg(status==='approved'?'News approved ✓ Live: /news/'+slug+' (lekhoker email nai, tai email jay ni)':'News declined ✓ Reason save hoyeche (lekhoker email nai)',status==='approved'?'ok':'bad');
+ }
+ render();
+}
+window.approveBlog=id=>blogReview(id,'approved','');
+window.declineBlog=id=>{
+ const el=document.getElementById('reason_'+id);
+ const reason=(el&&el.value||'').trim();
+ if(reason.length<3){msg('Decline korte age karon (reason) likhun — lekhok jeno bujhte pare.','bad');if(el)el.focus();return}
+ blogReview(id,'rejected',reason);
+};
+window.saveCode=async(id)=>{const v=document.getElementById('code_'+id).value.trim();if(!v)return msg('Code khali rakha jabe na');let {error}=await db.from('event_registrations').update({custom_code:v,qr_token:v}).eq('id',id);if(error){const r2=await db.from('event_registrations').update({qr_token:v}).eq('id',id);error=r2.error}error?err(error):(msg('Code saved — participant page + scanner-e ei code kaj korbe'),render())};
+window.scanCode=async(id)=>{
+ const FORMATS=['qr_code','ean_13','ean_8','upc_a','upc_e','code_128','code_39','code_93','itf','codabar','data_matrix','aztec','pdf417'];
+ const wrap=document.createElement('div');
+ wrap.style.cssText='position:fixed;inset:0;z-index:99;background:#000';
+ wrap.innerHTML=`<video playsinline muted autoplay style="width:100%;height:100%;object-fit:cover"></video>
+  <div id="admScanFrame" style="position:absolute;inset:16% 8%;border:3px solid #fff;border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.3);pointer-events:none"></div>
+  <div id="admScanMsg" style="position:absolute;top:16px;left:50%;transform:translateX(-50%);background:rgba(6,61,36,.94);color:#fff;font-weight:800;padding:10px 16px;border-radius:999px;max-width:94%;text-align:center">● Scanning… bottle-er barcode / QR frame-e dhorun — auto-detect hobe</div>
+  <button id="admScanClose" style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:18px;padding:14px 26px;border-radius:14px">✕ Close camera</button>`;
+ document.body.appendChild(wrap);
+ const v=wrap.querySelector('video'),msgEl=wrap.querySelector('#admScanMsg');
+ let stream=null,raf=0,controls=null,done=false;
+ const cleanup=()=>{done=true;cancelAnimationFrame(raf);try{controls&&controls.stop()}catch(e){}stream&&stream.getTracks().forEach(t=>t.stop());wrap.remove()};
+ wrap.querySelector('#admScanClose').onclick=cleanup;
+ const hit=(raw,format)=>{if(done||!raw)return;done=true;
+   try{navigator.vibrate&&navigator.vibrate([90,40,90])}catch(e){}
+   try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){const a=new AC(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.12;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.15)}}catch(e){}
+   const inp=document.getElementById('code_'+id);if(inp){inp.value=String(raw).trim();inp.focus();inp.style.outline='3px solid #22c55e'}
+   cleanup();msg('✓ Detected'+(format?' ('+format+')':'')+': '+raw+' — ekhon Save code chap din')};
+ const loadZXing=()=>new Promise((res,rej)=>{if(window.ZXing)return res(window.ZXing);
+   const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';
+   sc.onload=()=>window.ZXing?res(window.ZXing):rej(new Error('zxing'));sc.onerror=rej;document.head.appendChild(sc)});
+ const startZXing=async()=>{msgEl.textContent='Scanner engine load hocche (ZXing)…';
+   const ZX=await loadZXing();if(done)return;
+   const reader=new ZX.BrowserMultiFormatReader();
+   controls=await reader.decodeFromConstraints({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false},v,
+     result=>{if(result)hit(result.getText(),String(result.getBarcodeFormat&&result.getBarcodeFormat()||'barcode'))});
+   stream=v.srcObject;msgEl.textContent='● Scanning… bottle-er barcode / QR frame-e dhorun — auto-detect hobe'};
+ try{
+   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+   v.srcObject=stream;await v.play();
+   const track=stream.getVideoTracks()[0];track&&track.applyConstraints&&track.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{});
+   if(!('BarcodeDetector' in window)){stream.getTracks().forEach(t=>t.stop());stream=null;await startZXing();return}
+   let det=null;
+   try{const sup=window.BarcodeDetector.getSupportedFormats?await window.BarcodeDetector.getSupportedFormats():FORMATS;
+     const use=FORMATS.filter(f=>sup.includes(f));det=new BarcodeDetector(use.length?{formats:use}:undefined);
+   }catch(e){try{det=new BarcodeDetector()}catch(e2){det=null}}
+   if(!det){stream.getTracks().forEach(t=>t.stop());stream=null;await startZXing();return}
+   let last=0;
+   const tick=async ts=>{if(done)return;if(ts-last<180){raf=requestAnimationFrame(tick);return}last=ts;
+     try{if(v.readyState>=2){const codes=await det.detect(v);if(codes.length){hit(codes[0].rawValue,codes[0].format);return}}}catch(e){}
+     raf=requestAnimationFrame(tick)};
+   raf=requestAnimationFrame(tick);
+ }catch(e){cleanup();msg('Camera permission deya hoy ni — Allow kore abar Camera scan bottle chap din, ba barcode number type korun')}
+};
+window.setReg=async(id,s)=>{const {error}=await db.from('event_registrations').update({status:s}).eq('id',id);error?err(error):(msg('Registration '+s),render())};
+window.toggleKit=async(id,collected)=>{
+ const row=collected?{kit_collected_at:new Date().toISOString()}:{kit_collected_at:null};
+ const {error}=await db.from('event_registrations').update(row).eq('id',id);
+ error?err(error):(msg(collected?'✓ Kit collected mark kora hoyeche':'↩ Undo — kit not collected'),render());
+};
+/* Delete with in-page confirm + verified result. Supabase/RLS can
+   answer a blocked delete with NO error and 0 rows — the old code
+   then claimed "Deleted" while the row stayed. Now 0 rows is shown
+   as a permission problem, and the list always refreshes. */
+window.delRow=async(t,id,label)=>{
+ const name=label||t.replace(/_/g,' ');
+ const ok=await confirmDialog('Delete korben?','"'+name+'" permanently delete hobe. Eta undo kora jabe na.','Delete');
+ if(!ok){msg('Delete cancel kora hoyeche');return}
+ msg('Deleting: '+name+'…');
+ try{
+  const {data,error}=await db.from(t).delete().eq('id',id).select();
+  if(error)throw error;
+  if(!data||!data.length){
+   msg('Delete hoy ni: "'+name+'" database-e roye geche — permission (RLS delete policy) block koreche, ba row-ta agei nai. Supabase-e admin delete policy / ADMIN_SQL.sql check korun.','bad');
+   render();return;
+  }
+  msg('Deleted: '+name,'ok');render();
+ }catch(e){err(e);render()}
+};
+window.deleteRace=id=>{
+ const r=(window._races||[]).find(x=>x.id===id);
+ return delRow('race_calendar',id,(r&&r.name)||'race');
+};
+async function updateMember(uid,row){
+ let {error}=await db.from('member_profiles').update(row).eq('user_id',uid);
+ if(error&&/member_type|is_core|column|schema cache/i.test(error.message||'')){
+   const fallback={...row};delete fallback.member_type;delete fallback.is_core;
+   ({error}=await db.from('member_profiles').update(fallback).eq('user_id',uid));
+   if(!error)msg('Saved — kintu Core/member type save korte MEMBERS_SQL.sql Supabase-e ekbar run korte hobe');
+   return error;
+ }
+ if(error&&row.status==='rejected'&&/status|check/i.test(error.message||'')){
+   const fallback={...row,status:'pending'};
+   let retry=await db.from('member_profiles').update(fallback).eq('user_id',uid);
+   if(retry.error&&/member_type|is_core|column/i.test(retry.error.message||'')){delete fallback.member_type;delete fallback.is_core;retry=await db.from('member_profiles').update(fallback).eq('user_id',uid)}
+   if(!retry.error)msg('Public account kora hoyeche — Reject status-er jonno MEMBERS_SQL.sql run korte hobe');
+   return retry.error;
+ }
+ return error;
+}
+function nextMemberNumber(exceptUid){
+ const used=new Set((window._members||[]).filter(r=>r.user_id!==exceptUid).map(r=>r.member_number));
+ let n=3;while(used.has('URC-'+String(n).padStart(4,'0')))n++;
+ return 'URC-'+String(n).padStart(4,'0');
+}
+window.approveMember=async uid=>{
+ const typed=(document.getElementById('num_'+uid)?.value||'').trim().toUpperCase();
+ const num=typed||nextMemberNumber(uid);
+ if(!/^URC-\d{4}$/.test(num))return msg('Member number URC-0003 format-e likhun');
+ const core=document.getElementById('core_'+uid)?.checked||document.getElementById('mt_'+uid)?.value==='core';
+ const error=await updateMember(uid,{status:'approved',member_type:core?'core':'official',is_core:!!core,member_number:num,approved_at:new Date().toISOString()});
+ error?err(error):(msg((core?'Core Member approved: ':'Official Member approved: ')+num),render())};
+window.saveMemberType=async uid=>{
+ const type=document.getElementById('mt_'+uid)?.value||'public';
+ const core=type==='core'||document.getElementById('core_'+uid)?.checked;
+ const typed=(document.getElementById('num_'+uid)?.value||'').trim().toUpperCase();
+ if(type==='public'){
+   const error=await updateMember(uid,{status:'pending',member_type:'public',is_core:false,member_number:null,approved_at:null});
+   return error?err(error):(msg('Public account kora hoyeche — number/badge nai'),render());
+ }
+ const num=typed||nextMemberNumber(uid);
+ if(!/^URC-\d{4}$/.test(num))return msg('Member number URC-0003 format-e likhun');
+ const error=await updateMember(uid,{status:'approved',member_type:core?'core':'official',is_core:!!core,member_number:num,approved_at:new Date().toISOString()});
+ error?err(error):(msg('Saved: '+(core?'Core Member ':'Official Member ')+num),render())};
+window.rejectMember=async uid=>{
+ if(!await confirmInline('Ei account Public/Reject kore member number shoriye dibo?'))return;
+ const error=await updateMember(uid,{status:'rejected',member_type:'public',is_core:false,member_number:null,approved_at:null});
+ error?err(error):(msg('Rejected — public account, official member na'),render())};
+window.setLeaderboardRemoved=async(uid,removed)=>{
+ const r=(window._stravaMembers||[]).find(x=>x.user_id===uid)||
+         (window._members||[]).find(x=>x.user_id===uid)||{};
+ const name=r.display_name||r.email||uid;
+ const ok=await confirmDialog(
+  removed?'Leaderboard theke soraben?':'Leaderboard-e firiye anben?',
+  removed
+   ? name+'-ke leaderboard + Monthly Champion theke sorano hobe. Tar synced runs delete hobe na — Restore chaplei abar fire ashbe. Shudhu admin-i eta korte pare.'
+   : name+' abar leaderboard + Monthly Champion-e fire ashbe, tar save kora synced runs shoho.',
+  removed?'Remove':'Restore');
+ if(!ok)return;
+ msg(removed?'Sorano hocche: '+name+'\u2026':'Firiye ana hocche: '+name+'\u2026');
+ try{
+  const {data,error}=await db.from('member_profiles')
+   .update({leaderboard_removed:!!removed,
+            leaderboard_removed_at:removed?new Date().toISOString():null})
+   .eq('user_id',uid).select();
+  if(error)throw error;
+  if(!data||!data.length||!!data[0].leaderboard_removed!==!!removed){
+   msg('Save hoy ni: database change confirm kore ni — permission (RLS) block koreche ba STRAVA_LEADERBOARD_SQL.sql ekhono run hoy ni. Supabase-e SQL-ta run kore abar try korun.','bad');
+   render();return;
+  }
+  msg(removed?'Leaderboard theke sorano hoyeche: '+name
+             :'Leaderboard-e firiye ana hoyeche: '+name,'ok');
+  render();
+ }catch(e){
+  msg('Error: '+(e.message||e)+' — STRAVA_LEADERBOARD_SQL.sql Supabase SQL Editor-e ekbar run kore abar try korun.','bad');
+ }
+};
+window.setNum=async uid=>{const v=document.getElementById('num_'+uid).value.trim().toUpperCase();if(v&&!/^URC-\d{4}$/.test(v))return msg('Member number URC-0003 format-e likhun');const error=await updateMember(uid,{member_number:v||null});error?err(error):(msg('Number saved'),render())};
+
+/* ---- Manual add/edit: races, blog, sponsors, jersey, volunteers ---- */
+async function saveGeneric(table,id,row,ok){
+ if(!id&&table==='blog_posts'){const {data}=await db.auth.getUser();row.author_id=data.user.id}
+ if(!id&&table==='race_calendar'){const {data}=await db.auth.getUser();row.submitted_by=data.user.id}
+ const res=await writeRow(table,id,row);
+ if(res.error){err(res.error);return res}
+ const coverDropped=res.dropped.filter(c=>/cover|image_url/.test(c));
+ if(coverDropped.length&&(row.cover_image_url||row.cover_url||row.image_url))
+  msg(ok+' — kintu cover photo save hoy ni: database-e '+coverDropped.join(', ')+' column nai. RACE_COVER_SQL.sql run korun.','bad');
+ else msg(ok,'ok');
+ render();return res;
+}
+function fillForm(map){Object.entries(map).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v??''});scrollTo(0,0)}
+/* Upload a selected image file to storage and return its public URL.
+   No file selected -> keep the existing URL (edit case). A failed
+   upload throws, so the row is never saved silently without cover. */
+async function uploadCover(fileId,urlVal,folder){
+ const f=document.getElementById(fileId)?.files?.[0];
+ if(!f)return urlVal||null;
+ if(f.type&&!/^image\//.test(f.type))throw new Error('Sudhu image file deya jabe: '+f.name);
+ if(f.size>8*1024*1024)throw new Error('Image 8 MB-er beshi — choto photo din');
+ const safe=(f.name||'cover.jpg').replace(/[^A-Za-z0-9._-]/g,'_');
+ const path=(folder||'uploads')+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'-'+safe;
+ const {error}=await db.storage.from('event-photos').upload(path,f,{contentType:f.type||'image/jpeg',cacheControl:'3600',upsert:false});
+ if(error)throw new Error('Cover upload hoy ni: '+(error.message||error));
+ const url=db.storage.from('event-photos').getPublicUrl(path).data.publicUrl;
+ if(!url)throw new Error('Cover upload hoyeche kintu public URL pawa jay ni');
+ return url;
+}
+window.saveRace=async()=>{
+ /* Validate BEFORE uploading, so a bad form never orphans a file
+    and a good form always uploads then saves the URL in the row. */
+ const base={name:val('rc_name'),race_date:val('rc_date'),place:val('rc_place'),distance:val('rc_distance'),organizer:val('rc_organizer'),registration_url:val('rc_url'),description:val('rc_desc'),submitter_name:val('rc_by'),status:val('rc_status')};
+ if(!base.name||!base.race_date||!base.place)return msg('Race name, date ar place lagbe','bad');
+ const btn=document.getElementById('rc_save_btn');const hasFile=!!document.getElementById('rc_cover_file')?.files?.[0];
+ if(btn){btn.disabled=true;btn.textContent=hasFile?'Cover upload hocche…':'Saving…'}
+ try{
+  const cover=await uploadCover('rc_cover_file',val('rc_cover'),'race-covers');
+  if(btn)btn.textContent='Saving…';
+  /* Same URL in every cover column that exists; writeRow drops only
+     a column the DB proves missing, keeping the others. */
+  const row={...base,cover_image_url:cover,cover_url:cover,image_url:cover,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()};
+  const res=await saveGeneric('race_calendar',val('rc_id'),row,cover?'Race saved — cover photo saved':'Race saved');
+  if(res&&!res.error&&cover&&res.data&&coverOf(res.data)!==cover)
+   msg('Race saved, kintu cover URL row-te boshe ni — database cover column / RACE_COVER_SQL.sql check korun.','bad');
+ }catch(e){err(e)}
+ finally{if(btn){btn.disabled=false;btn.textContent='Save race'}}
+};
+window.editRace=id=>{const r=(window._races||[]).find(x=>x.id===id);if(r){fillForm({rc_id:r.id,rc_name:r.name,rc_date:r.race_date,rc_place:r.place,rc_distance:r.distance,rc_organizer:r.organizer,rc_url:r.registration_url,rc_desc:r.description,rc_cover:coverOf(r),rc_by:r.submitter_name,rc_status:r.status});showImgPreview('rc_cover_preview',coverOf(r))}};
+/* blog_posts.slug is NOT NULL in the live DB: always send a slug.
+   Auto-generate from the title (lowercase, hyphens), keep an
+   existing post's slug stable on edit, and add -2/-3/... when
+   another post already uses the same slug. */
+function blogSlugify(t){return String(t||'news').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70).replace(/-+$/,'')||'news'}
+async function uniqueBlogSlug(title,currentId){
+ const base=blogSlugify(title);const taken=new Set();
+ (window._blog||[]).forEach(r=>{if(r.slug&&String(r.id)!==String(currentId||''))taken.add(String(r.slug).toLowerCase())});
+ try{const {data}=await db.from('blog_posts').select('id,slug').ilike('slug',base+'%');
+  (data||[]).forEach(r=>{if(r.slug&&String(r.id)!==String(currentId||''))taken.add(String(r.slug).toLowerCase())});}catch(e){}
+ if(!taken.has(base))return base;
+ for(let n=2;n<1000;n++){const c=base.slice(0,66)+'-'+n;if(!taken.has(c))return c}
+ return base+'-'+Date.now().toString(36);
+}
+window.saveBlog=async()=>{
+ const num=(val('bl_num')||'').toUpperCase()||null;
+ if(num&&!/^URC-\d{4}$/.test(num))return msg('Author member number URC-0001 format-e likhun ba khali rakhun');
+ const id=val('bl_id');
+ const title=val('bl_title'),body=val('bl_body');
+ if(!title||!body)return msg('Title ar post body lagbe');
+ const existing=id?(window._blog||[]).find(x=>String(x.id)===String(id)):null;
+ const slug=(val('bl_slug')||(existing&&existing.slug)||'').trim()||await uniqueBlogSlug(title,id);
+ const row={title,slug,author_name:val('bl_author')||'The Unity Run Club',author_member_number:num,image_url:await uploadCover('bl_img_file',val('bl_img'),'blog-covers').catch(e=>{err(e);throw e}),body,status:val('bl_status')||'approved',reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()};
+ saveGeneric('blog_posts',id,row,'Blog post saved')};
+window.editBlog=id=>{const r=(window._blog||[]).find(x=>x.id===id);if(r){fillForm({bl_id:r.id,bl_slug:r.slug||'',bl_title:r.title,bl_author:r.author_name||'The Unity Run Club',bl_num:r.author_member_number,bl_img:r.image_url,bl_body:r.body,bl_status:r.status||'approved'});showImgPreview('bl_img_preview',r.image_url)}};
+window.saveSponsor=async()=>{
+ const row={company:val('sp_company'),contact_person:val('sp_person'),email:val('sp_email'),phone:val('sp_phone'),interest:val('sp_interest'),message:val('sp_message'),status:val('sp_status'),updated_at:new Date().toISOString()};
+ if(!row.company||!row.contact_person||!row.email)return msg('Company, contact person ar email lagbe');
+ saveGeneric('sponsor_applications',val('sp_id'),row,'Sponsor saved')};
+window.editSponsor=id=>{const r=(window._sponsors||[]).find(x=>x.id===id);if(r)fillForm({sp_id:r.id,sp_company:r.company,sp_person:r.contact_person,sp_email:r.email,sp_phone:r.phone,sp_interest:r.interest,sp_message:r.message,sp_status:r.status})};
+window.saveEventSponsor=async()=>{if(!val('es_ev')||!val('es_name'))return msg('Event ar sponsor name lagbe');const row={event_id:val('es_ev'),name:val('es_name'),tier:val('es_tier'),website_url:val('es_web'),logo_url:await uploadCover('es_logo_file',null,'sponsor-logos').catch(e=>{err(e);throw e})};const {error}=await db.from('event_sponsors').insert(row);error?err(error):(msg('Sponsor logo saved'),render())};
+window.saveJersey=async()=>{
+ const row={name:val('jn_name'),email:val('jn_email'),whatsapp:val('jn_whatsapp'),status:val('jn_status'),updated_at:new Date().toISOString()};
+ if(!row.name||(!row.email&&!row.whatsapp))return msg('Name ar email ba WhatsApp lagbe');
+ saveGeneric('jersey_notify',val('jn_id'),row,'Jersey contact saved')};
+window.editJersey=id=>{const r=(window._jersey||[]).find(x=>x.id===id);if(r)fillForm({jn_id:r.id,jn_name:r.name,jn_email:r.email,jn_whatsapp:r.whatsapp,jn_status:r.status})};
+window.saveVolunteer=async()=>{
+ const row={event_id:val('vo_event'),name:val('vo_name'),phone:val('vo_phone'),email:val('vo_email'),role:val('vo_role'),note:val('vo_note')};
+ if(!row.event_id)return msg('Age Events tab-e event banan');
+ if(!row.name||!row.phone)return msg('Volunteer name ar phone lagbe');
+ saveGeneric('event_volunteers',val('vo_id'),row,'Volunteer saved')};
+window.editVolunteer=id=>{const r=(window._vols||[]).find(x=>x.id===id);if(r)fillForm({vo_id:r.id,vo_event:r.event_id,vo_name:r.name,vo_phone:r.phone,vo_email:r.email,vo_role:r.role,vo_note:r.note})};
+const val=id=>document.getElementById(id).value.trim()||null;
+const dt=id=>{const v=document.getElementById(id).value;return v?new Date(v).toISOString():null};
+window.editEvent=id=>{const e=window._evs.find(x=>x.id===id);if(!e)return;const set=(i,v)=>document.getElementById(i).value=v||'';
+ set('ev_id',e.id);set('ev_title',e.title);set('ev_slug',e.slug);set('ev_starts',(e.starts_at||'').slice(0,16));set('ev_location',e.location);set('ev_desc',e.description);
+ set('ev_open',(e.registration_open_at||'').slice(0,16));set('ev_close',(e.registration_close_at||'').slice(0,16));set('ev_cap',e.capacity);
+ set('ev_cover',coverOf(e));set('ev_bkash',e.payment_bkash);set('ev_nagad',e.payment_nagad);set('ev_pay',e.payment_instructions);set('ev_start',e.start_point);
+ set('ev_finish',e.finish_point);set('ev_water',e.water_points);set('ev_route',e.route_map_url);set('ev_route_img',e.route_map_image_url);document.getElementById('ev_vol').checked=!!e.volunteer_form_enabled;document.getElementById('ev_pub').value=e.is_published?'true':'false';window._evCoverPreview='';window._evRoutePreview='';showImgPreview('ev_cover_preview',coverOf(e));showImgPreview('ev_route_preview',e.route_map_image_url);if(window.updateEventPreview)updateEventPreview();scrollTo(0,0)};
+window.bindRegFilter=()=>{
+ const wrap=document.getElementById('regWrap');if(!wrap)return;
+ const heads=[...wrap.querySelectorAll('tr:first-child th')].map(th=>th.textContent);
+ wrap.querySelectorAll('tr:not(:first-child)').forEach(tr=>{[...tr.children].forEach((td,i)=>td.dataset.label=heads[i]||'')});
+ const apply=()=>{const q=(document.getElementById('regSearch').value||'').toLowerCase();
+  const ev=document.getElementById('regEventFilter').value,st=document.getElementById('regStatusFilter').value;
+  let shown=0;wrap.querySelectorAll('tr:not(:first-child)').forEach(tr=>{const txt=tr.textContent.toLowerCase();
+   const ok=(!q||txt.includes(q))&&(!ev||tr.textContent.includes(ev))&&(!st||txt.includes(st));
+   tr.style.display=ok?'':'none';if(ok)shown++});
+  document.getElementById('regCount').textContent=shown+' registration(s) shown'};
+ ['regSearch','regEventFilter','regStatusFilter'].forEach(id=>document.getElementById(id).addEventListener('input',apply));apply();
+};
+window.duplicateEvent=async id=>{
+ const e=(window._evs||[]).find(x=>x.id===id);if(!e)return;
+ if(!(await confirmDialog('Duplicate event?','"'+e.title+'" notun Draft event hishebe copy hobe.','Duplicate')))return;
+ const copy={...e};delete copy.id;delete copy.created_at;delete copy.updated_at;
+ copy.title=e.title+' (copy)';copy.is_published=false;
+ let slug=(e.slug||'event')+'-copy',n=2;
+ while((window._evs||[]).some(x=>x.slug===slug))slug=(e.slug||'event')+'-copy-'+(n++);
+ copy.slug=slug;
+ const {error}=await db.from('events').insert(copy);
+ error?err(error):(msg('Event duplicated as Draft: /event/'+slug),render());
+};
+window.deleteEvent=async id=>{
+ const e=(window._evs||[]).find(x=>x.id===id);
+ const ok=await confirmDialog('Event delete korben?','"'+((e&&e.title)||'event')+'" permanently delete hobe. Registrations linked to it may also be affected. Undo kora jabe na.','Delete event');
+ if(!ok){msg('Delete cancel kora hoyeche');return}
+ msg('Deleting event…');
+ try{
+  const {data,error}=await db.from('events').delete().eq('id',id).select();
+  if(error)throw error;
+  if(!data||!data.length){msg('Event delete hoy ni — permission (RLS delete policy) block koreche ba event-ta agei nai.','bad');render();return}
+  msg('Event deleted: '+((e&&e.title)||''),'ok');render();
+ }catch(ex){err(ex);render()}
+};
+window.saveEvent=async()=>{
+ /* Validate first, then upload cover/route, then save their URLs. */
+ const base={title:val('ev_title'),slug:(val('ev_slug')||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-'),starts_at:dt('ev_starts'),location:val('ev_location'),description:val('ev_desc'),
+ registration_open_at:dt('ev_open'),registration_close_at:dt('ev_close'),capacity:val('ev_cap')?+val('ev_cap'):null,payment_bkash:val('ev_bkash'),payment_nagad:val('ev_nagad'),
+ payment_instructions:val('ev_pay'),start_point:val('ev_start'),finish_point:val('ev_finish'),water_points:val('ev_water'),route_map_url:val('ev_route'),
+ volunteer_form_enabled:document.getElementById('ev_vol').checked,is_published:document.getElementById('ev_pub').value==='true',updated_at:new Date().toISOString()};
+ if(!base.title||!base.slug||!base.starts_at)return msg('Title, slug ar date lagbe','bad');
+ if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(base.slug))return msg('Slug thik nai — small letters, numbers ar hyphen only (e.g. dhaka-run-2027)','bad');
+ const _eid=val('ev_id');
+ if((window._evs||[]).some(x=>x.slug===base.slug&&x.id!==_eid))return msg('Ei slug already onno event-e ache — unique slug din: /event/'+base.slug,'bad');
+ if(base.registration_open_at&&base.registration_close_at&&base.registration_open_at>=base.registration_close_at)return msg('Registration opens time, closes time-er age hote hobe (Asia/Dhaka)','bad');
+ if(base.registration_close_at&&base.registration_close_at>base.starts_at)return msg('Registration closes, event date-er age ba same time-e hote hobe','bad');
+ if(base.capacity!==null&&(!(base.capacity>0)))return msg('Capacity positive number hote hobe, ba khali rakhun','bad');
+ const btn=document.getElementById('ev_save_btn');
+ const hasFile=!!(document.getElementById('ev_cover_file')?.files?.[0]||document.getElementById('ev_route_file')?.files?.[0]);
+ if(btn){btn.disabled=true;btn.textContent=hasFile?'Photo upload hocche…':'Saving…'}
+ try{
+  const cover=await uploadCover('ev_cover_file',val('ev_cover'),'event-covers');
+  const routeImg=await uploadCover('ev_route_file',val('ev_route_img'),'route-maps');
+  if(btn)btn.textContent='Saving…';
+  const row={...base,cover_image_url:cover,cover_url:cover,image_url:cover,route_map_image_url:routeImg};
+  const res=await writeRow('events',_eid,row);
+  if(res.error){err(res.error);return}
+  const coverLost=cover&&res.data&&coverOf(res.data)!==cover;
+  if(coverLost)msg('Event saved, kintu cover photo save hoy ni — database cover column / RACE_COVER_SQL.sql check korun.','bad');
+  else if(res.dropped.includes('is_published'))msg('Event saved — kintu Draft/Published kaj korte FEATURES_SQL.sql run korte hobe','bad');
+  else msg('Event saved: /event/'+base.slug+(cover?' — cover photo saved':''),'ok');
+  render();
+ }catch(e){err(e)}
+ finally{if(btn){btn.disabled=false;btn.textContent='Save event'}}
+};
+window.toggleVolunteer=async(id,current)=>{
+ const {error}=await db.from('events').update({volunteer_form_enabled:!current,updated_at:new Date().toISOString()}).eq('id',id);
+ error?err(error):(msg(!current?'Volunteer applications OPEN — event ekhon Volunteer page-er dropdown-e dekhabe (Published + date baki thakle)':'Volunteer applications CLOSED — dropdown theke shore gelo'),render())};
+window.saveCat=async()=>{
+ const row={event_id:val('cat_ev'),name:val('cat_name'),distance_km:val('cat_km')?+val('cat_km'):null,price:val('cat_price')?+val('cat_price'):null,
+ capacity:val('cat_cap')?+val('cat_cap'):null,tshirt_image_url:await uploadCover('cat_img_file',val('cat_img'),'tshirt-images').catch(e=>{err(e);throw e}),sizes:(val('cat_sizes')||'S,M,L,XL,XXL').split(',').map(s=>s.trim()).filter(Boolean),bib_prefix:val('cat_bib')};
+ if(!row.event_id||!row.name)return msg('Age event banan, tarpor category');
+ const {error}=await db.from('event_categories').insert(row);error?err(error):(msg('Category added'),render())};
+window.downloadCsv=()=>{
+ const rows=window._regs||[];const head=['bib_number','name','email','phone','tshirt_size','payment_method','transaction_id','status'];
+ const csv=[head.join(',')].concat(rows.map(r=>head.map(h=>'"'+String(r[h]??'').replace(/"/g,'""')+'"').join(','))).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='urc-registrations.csv';a.click()};
+
+/* ---- Features pack admin: results, live, orders, notices, kit scanner, ticker ---- */
+VIEWS.results=async m=>{
+ const evs=await q('events','id,title','starts_at');let rows=[];
+ try{rows=await q('event_results')}catch(e){}
+ const evName=id=>evs.find(e=>e.id===id)?.title||'';
+ m.innerHTML=`<div class="card"><h2>Event results</h2><p class="muted">Result publish korlei website-e bib/name diye search + certificate download hobe. Draft rakhle public dekhbe na.</p>
+ <label>Event</label><select id="rs_ev">${evs.map(e=>`<option value="${e.id}">${esc(e.title)}</option>`).join('')}</select>
+ <label>Bib number</label><input id="rs_bib" placeholder="URC-001">
+ <label>Runner name</label><input id="rs_name">
+ <label>Category</label><input id="rs_cat" placeholder="10K">
+ <label>Finish time</label><input id="rs_time" placeholder="00:52:31">
+ <label>Position</label><input id="rs_pos" type="number">
+ <label>Status</label><select id="rs_status"><option value="published">Published (public)</option><option value="draft">Draft (hidden)</option></select>
+ <p><button class="orange" onclick="saveResult()">Save result</button></p>
+ <label>Ba ekshathe onek result — proti line: bib,name,category,time,position</label>
+ <textarea id="rs_bulk" rows="5" placeholder="URC-001,Runner Name,10K,00:52:31,1"></textarea>
+ <p><button onclick="saveResultsBulk()">Save all lines (published)</button></p></div>
+ <div class="card"><h2>Results (${rows.length})</h2>${table(rows,[['Bib',r=>'<b>'+esc(r.bib_number)+'</b>'],['Name',r=>esc(r.name)],['Event',r=>esc(evName(r.event_id))],['Time',r=>esc(r.finish_time||'')],['Pos',r=>esc(r.position||'')],['Status',r=>pill(r.status)],['Action',r=>`<button class="small ghost" onclick="setStatus('event_results','${r.id}','${r.status==='published'?'draft':'published'}')">${r.status==='published'?'Hide':'Publish'}</button> <button class="small ghost" onclick="delRow('event_results','${r.id}')">Delete</button>`]])}
+ </div>`;};
+window.saveResult=async()=>{
+ const row={event_id:val('rs_ev'),bib_number:(val('rs_bib')||'').toUpperCase(),name:val('rs_name'),category_name:val('rs_cat'),finish_time:val('rs_time'),position:val('rs_pos')?+val('rs_pos'):null,status:val('rs_status')};
+ if(!row.event_id||!row.bib_number||!row.name)return msg('Event, bib ar name lagbe');
+ const {error}=await db.from('event_results').insert(row);
+ error?err(error):(msg('Result saved'),render())};
+window.saveResultsBulk=async()=>{
+ const ev=val('rs_ev');if(!ev)return msg('Age event select korun');
+ const lines=document.getElementById('rs_bulk').value.split('\n').map(s=>s.trim()).filter(Boolean);
+ const rows=lines.map(l=>{const p=l.split(',').map(s=>s.trim());
+  return {event_id:ev,bib_number:(p[0]||'').toUpperCase(),name:p[1]||'',category_name:p[2]||null,finish_time:p[3]||null,position:p[4]?+p[4]:null,status:'published'}})
+  .filter(r=>r.bib_number&&r.name);
+ if(!rows.length)return msg('Kono thik line nai');
+ const {error}=await db.from('event_results').insert(rows);
+ error?err(error):(msg(rows.length+' result saved'),render())};
+
+VIEWS.live=async m=>{
+ const evs=await q('events','id,title','starts_at');let rows=[];
+ try{rows=await q('live_tracking','*','updated_at')}catch(e){}
+ m.innerHTML=`<div class="card"><h2>Live tracking — checkpoint update</h2>
+ <p class="muted">Eta automatic GPS na. Runner checkpoint-e ele ekhane update din, ba runner-er share kora location link boshan. Website-er Live page-e shathe shathe dekhabe.</p>
+ <label>Event</label><select id="lv_ev">${evs.map(e=>`<option value="${e.id}">${esc(e.title)}</option>`).join('')}</select>
+ <label>Bib number</label><input id="lv_bib" placeholder="URC-001">
+ <label>Runner name</label><input id="lv_name">
+ <label>Checkpoint</label><input id="lv_cp" placeholder="5K point / Finish">
+ <label>Status</label><select id="lv_status"><option>on course</option><option>started</option><option>finished</option><option>did not start</option><option>did not finish</option></select>
+ <label>Location share link (optional)</label><input id="lv_url" placeholder="Google Maps share link">
+ <p><button class="orange" onclick="saveLive()">Update live</button></p></div>
+ <div class="card"><h2>Live entries (${rows.length})</h2>${table(rows,[['Bib',r=>'<b>'+esc(r.bib_number)+'</b>'],['Name',r=>esc(r.name||'')],['Checkpoint',r=>esc(r.checkpoint||'')],['Status',r=>pill(r.status)],['Updated',r=>esc(String(r.updated_at||'').slice(11,16))],['',r=>`<button class="small ghost" onclick="delRow('live_tracking','${r.id}')">Delete</button>`]])}
+ </div>`;};
+window.saveLive=async()=>{
+ const row={event_id:val('lv_ev'),bib_number:(val('lv_bib')||'').toUpperCase(),name:val('lv_name'),checkpoint:val('lv_cp'),status:val('lv_status'),location_url:val('lv_url'),updated_at:new Date().toISOString()};
+ if(!row.bib_number)return msg('Bib number lagbe');
+ const {error}=await db.from('live_tracking').upsert(row,{onConflict:'event_id,bib_number'});
+ error?err(error):(msg('Live updated'),render())};
+
+VIEWS.orders=async m=>{
+ let rows=[];try{rows=await q('tshirt_orders')}catch(e){}
+ let jerseyRows=null,jerseyErr='';try{jerseyRows=await q('jersey_orders')}catch(e){jerseyRows=null;jerseyErr=e.message||String(e)}
+ let paySms=null;try{paySms=await q('payment_sms')}catch(e){paySms=null}
+ let shopMap={};
+ try{const {data}=await db.from('site_settings').select('*')
+  .in('key',['shop_price_bdt','shop_orders_open','shop_sizes','shop_payment_instruction','shop_receiver_number','shop_receiver_name','shop_payment_methods']);
+  (data||[]).forEach(r=>shopMap[r.key]=r.value);}catch(e){}
+ window._orders=rows;window._jerseyOrders=jerseyRows||[];
+ const fmtD=iso=>{try{return new Date(iso).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Dhaka'})}catch(e){return String(iso||'-')}};
+ m.innerHTML=`<div class="card"><h2>Shop settings — Official URC Jersey (ekta product)</h2>
+ <p class="muted">Official jersey <b>pre-order open, price locked ৳550 / €4.30</b> (Imran confirmed). Medal <b>earned only — not for sale</b>. Checkout-e customer receiver name <b>The Unity Run Club</b> + official number dekhbe.</p>
+ <p><span class="pill g">Pre-order open</span> <b>৳550 / €4.30 — Stripe embedded card/PayPal/wallet/Satispay</b></p>
+ <input id="shop_price" type="hidden" value="550"><!-- azfix78: locked 550, stale DB price ignored -->
+ <input id="shop_open" type="hidden" value="true"><!-- azfix58: pre-order open at 450 -->
+ <label>Sizes (comma diye)</label><input id="shop_sizes" value="${esc(shopMap.shop_sizes||'S,M,L,XL,XXL')}" placeholder="S,M,L,XL,XXL">
+ <label>Club WhatsApp number (locked — official)</label><input id="shop_receiver" value="01XXXXXXXXX" readonly>
+ <label>Payment instruction (customer dekhbe)</label><textarea id="shop_payment" rows="3" maxlength="600" placeholder="Stripe embedded payment — exact amount checkout-e dekhabe.">${esc(String(shopMap.shop_payment_instruction||'').split(/(?<=[.!?])\s+|\n+/).filter(x=>x&&!/custom\s*name|\+\s*৳?\s*50\b|bank\s*transfer|\biban\b|collect|no delivery charge|free (delivery|collection)|pre-?orders? close/i.test(x)).join(' '))}</textarea>
+ <p><button class="orange" onclick="saveShopSettings()">Save shop settings</button></p></div>
+ ${jerseyRows?(()=>{const unpaid=jerseyRows.filter(r=>['pending-payment','pending'].includes(String(r.status||'')));return `<div class="card" style="border:2px solid #e8490f"><h2>⚠ Payment not confirmed — follow-up call list (${unpaid.length})</h2><p class="muted">Ei order-gulo payment ekhono confirm hoy nai. TrxID + sender number check korun; na mille customer-er mobile-e call korun. Match hole niche table theke <b>paid</b> chap din. Google Sheet Orders tab-eo same status jay.</p>${unpaid.length?table(unpaid,[['When',r=>esc(fmtD(r.created_at))],['Customer — call',r=>'<b>'+esc(r.name)+'</b><br><a href="tel:+88'+esc(String(r.whatsapp||'').replace(/[^0-9]/g,''))+'">'+esc(r.whatsapp||'')+'</a> · <a target="_blank" rel="noopener" href="https://wa.me/88'+esc(String(r.whatsapp||'').replace(/[^0-9]/g,''))+'">WhatsApp</a><br><span class="muted">'+esc(r.address||'')+'</span>'],['Size/Qty',r=>esc(r.size)+' × '+esc(r.quantity)],['Total',r=>esc(r.total_bdt!=null?'৳'+r.total_bdt:'-')],['TrxID / sender',r=>'<b>'+esc(r.trx_id||'— TrxID nai —')+'</b><br>'+esc([r.payment_method,r.sender_number].filter(Boolean).join(' · ')||'—')],['Status',r=>'<span class="pill p">payment not confirmed</span>']]):'<p class="muted">Sob order payment confirmed ✓</p>'}</div>`})():''}
+ <div class="card"><h2>Jersey orders — website Shop theke (${jerseyRows?jerseyRows.length:'—'})</h2>
+ ${jerseyRows===null?'<p class="muted">Jersey orders load hoy ni: <b>${esc(jerseyErr)}</b> — Supabase SQL Editor-e <b>ADMIN_FIX_SQL.sql</b> ekbar run korun. Totodin shop-e order save hobe na; price/notify thikmoto cholbe.</p>'
+ :table(jerseyRows,[['When',r=>esc(fmtD(r.created_at))],['Customer',r=>'<b>'+esc(r.name)+'</b><br>'+esc(r.whatsapp||'')+'<br><span class="muted">'+esc(r.address||'')+'</span>'],['Size/Qty',r=>esc(r.size)+' × '+esc(r.quantity)],['Total',r=>esc(r.total_bdt!=null?'৳'+r.total_bdt:'-')],['Payment',r=>esc([r.payment_method,r.trx_id,r.sender_number].filter(Boolean).join(' · ')||'—')+(r.paid_at?'<br><span class="muted">paid '+esc(fmtD(r.paid_at))+'</span>':'')],['Status',r=>r.status==='test-payment'?'<span class="pill p">Old entry — order na</span>':(['pending-payment','pending'].includes(String(r.status||''))?'<span class="pill p">payment not confirmed</span>':pill(r.status))],['Change',r=>r.status==='test-payment'?'<span class="muted">Old entry</span>':(['confirmed','paid','delivered','cancelled'].map(st=>`<button class="small ghost" onclick="setJerseyOrderStatus('${r.id}','${st}')">${st}</button>`).join(' '))]])}
+ ${jerseyRows&&jerseyRows.length?'<p><button class="ghost" onclick="exportJerseyOrders()">CSV export — jersey orders download</button></p>':''}
+ </div>
+ <div class="card"><h2>Automatic payment SMS — bKash/Nagad (${paySms?paySms.length:'—'})</h2>
+ <p class="muted">Bangladesh phone-er <b>URC Payment SMS</b> app payment SMS pele ekhane pathay; amount + TrxID mille order automatic <b>paid</b> hoy. <b>Unmatched</b> mane SMS esheche kintu order mile nai — amount/TrxID dekhe nije check korun. Setup: Supabase-e <b>PAYMENT_CONNECT_SQL.sql</b> run + Cloudflare Production env-e <b>PAYMENT_SMS_SECRET</b> (app-e banano eki token, Secret) + <b>SUPABASE_SERVICE_ROLE_KEY</b>, tarpor redeploy. App-e Test chaple OK ashle connect hoyeche.</p>
+ ${paySms===null?'<p class="muted">payment_sms table ekhono nai — Supabase SQL Editor-e <b>PAYMENT_CONNECT_SQL.sql</b> ekbar run korun.</p>'
+ :paySms.length?table(paySms.slice(0,50),[['When',r=>esc(fmtD(r.created_at))],['Provider',r=>esc(r.provider)],['Amount',r=>esc('৳'+r.amount_bdt)],['TrxID',r=>'<b>'+esc(r.trx_id)+'</b>'],['From',r=>esc(r.sender_number||'—')],['Status',r=>pill(r.status)]])
+ :'<p class="muted">Ekhono kono payment SMS ashe nai.</p>'}
+ </div>
+ <div class="card"><h2>Manual T-shirt order (haate banano)</h2><p class="muted">Order banale ekta order number hobe — customer oi number diye website-e status dekhte parbe.</p>
+ <label>Customer name</label><input id="od_name">
+ <label>Phone</label><input id="od_phone">
+ <label>Size</label><select id="od_size"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+ <label>Quantity</label><input id="od_qty" type="number" value="1">
+ <label>Status</label><select id="od_status"><option>received</option><option>confirmed</option><option>printing</option><option>ready</option><option>delivered</option><option>cancelled</option></select>
+ <label>Note</label><input id="od_note">
+ <p><button class="orange" onclick="saveOrder()">Create order</button></p></div>
+ <div class="card"><h2>Manual orders (${rows.length})</h2>${table(rows,[['Order no',r=>'<b>'+esc(r.order_number)+'</b>'],['Name',r=>esc(r.name)+'<br><span class="muted">'+esc(r.phone||'')+'</span>'],['Size/Qty',r=>esc(r.size)+' × '+esc(r.quantity)],['Status',r=>pill(r.status)],['Change',r=>['confirmed','printing','ready','delivered','cancelled'].map(st=>`<button class="small ghost" onclick="setOrderStatus('${r.id}','${st}')">${st}</button>`).join(' ')]])}
+ </div>`;};
+window.saveShopSettings=async()=>{
+ const price='550'; /* azfix78 locked */
+ if(price&&!(parseFloat(price)>0))return msg('Price thik number din, ba khali rakhun (Price coming soon)');
+ const open='true'; /* azfix58: Imran confirmed 450 pre-order; saving must not close shop or restore a stale price */
+ const rows=[
+  {key:'shop_price_bdt',value:price,updated_at:new Date().toISOString()},
+  {key:'shop_orders_open',value:open,updated_at:new Date().toISOString()},
+  {key:'shop_sizes',value:document.getElementById('shop_sizes').value.trim()||'S,M,L,XL,XXL',updated_at:new Date().toISOString()},
+  {key:'shop_receiver_number',value:'01XXXXXXXXX',updated_at:new Date().toISOString()},
+  {key:'shop_receiver_name',value:'The Unity Run Club',updated_at:new Date().toISOString()},
+  {key:'shop_payment_methods',value:'stripe,stripe_eur',updated_at:new Date().toISOString()},
+  {key:'shop_payment_instruction',value:document.getElementById('shop_payment').value.trim().split(/(?<=[.!?])\s+|\n+/).filter(x=>x&&!/custom\s*name|\+\s*৳?\s*50\b|bank\s*transfer|\biban\b|collect|no delivery charge|free (delivery|collection)|pre-?orders? close/i.test(x)).join(' '),updated_at:new Date().toISOString()}];
+ const {error}=await db.from('site_settings').upsert(rows);
+ error?err(error):(msg(open==='true'?'Shop settings save hoyeche ✓ Orders open':'Shop settings save hoyeche ✓ Orders closed / notify list'),render())};
+window.setJerseyOrderStatus=async(id,st)=>{
+ const {error}=await db.from('jersey_orders').update({status:st,updated_at:new Date().toISOString()}).eq('id',id);
+ error?err(error):(msg('Jersey order '+st),render())};
+window.exportJerseyOrders=()=>{
+ const rows=window._jerseyOrders||[];if(!rows.length)return msg('Export korar moto jersey order nai.');
+ const cell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const csv=['created_at,name,whatsapp,email,size,quantity,address,unit_price_bdt,total_bdt,payment_method,trx_id,sender_number,paid_at,status,source']
+  .concat(rows.map(r=>[r.created_at,r.name,r.whatsapp,r.email,r.size,r.quantity,r.address,r.unit_price_bdt,r.total_bdt,r.payment_method,r.trx_id,r.sender_number,r.paid_at,r.status,r.source].map(cell).join(','))).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='urc-jersey-orders.csv';a.click();URL.revokeObjectURL(a.href);};
+window.saveOrder=async()=>{
+ const n=(window._orders||[]).length+1;
+ const num='URC-T-'+String(n).padStart(3,'0');
+ const row={order_number:num,name:val('od_name'),phone:val('od_phone'),size:val('od_size'),quantity:val('od_qty')?+val('od_qty'):1,status:val('od_status'),note:val('od_note')};
+ if(!row.name)return msg('Customer name lagbe');
+ const {error}=await db.from('tshirt_orders').insert(row);
+ error?err(error):(msg('Order created: '+num),render())};
+window.setOrderStatus=async(id,st)=>{
+ const {error}=await db.from('tshirt_orders').update({status:st,updated_at:new Date().toISOString()}).eq('id',id);
+ error?err(error):(msg('Order '+st),render())};
+
+VIEWS.notices=async m=>{
+ let rows=[];try{rows=await q('notices')}catch(e){}
+ m.innerHTML=`<div class="card"><h2>Notice / announcement</h2><p class="muted">Active notice website-er home page-e banner hishebe dekhabe.</p>
+ <label>Title</label><input id="nt_title" placeholder="Club announcement">
+ <label>Details</label><textarea id="nt_body" rows="3"></textarea>
+ <label><input type="checkbox" id="nt_active" checked style="width:auto"> Active (website-e dekhabe)</label>
+ <p><button class="orange" onclick="saveNotice()">Post notice</button></p></div>
+ <div class="card"><h2>Notices (${rows.length})</h2>${table(rows,[['Title',r=>'<b>'+esc(r.title)+'</b><br><span class="muted">'+esc(r.body||'')+'</span>'],['Active',r=>pill(r.is_active?'on':'off')],['Action',r=>`<button class="small ghost" onclick="toggleNotice('${r.id}',${r.is_active?'false':'true'})">${r.is_active?'Off koro':'On koro'}</button> <button class="small ghost" onclick="delRow('notices','${r.id}')">Delete</button>`]])}
+ </div>`;};
+window.saveNotice=async()=>{
+ const row={title:val('nt_title'),body:val('nt_body'),is_active:document.getElementById('nt_active').checked};
+ if(!row.title)return msg('Title lagbe');
+ const {error}=await db.from('notices').insert(row);
+ error?err(error):(msg('Notice posted'),render())};
+window.toggleNotice=async(id,on)=>{
+ const {error}=await db.from('notices').update({is_active:on}).eq('id',id);
+ error?err(error):(msg('Notice '+(on?'on':'off')),render())};
+
+VIEWS.scanner=async m=>{
+ const evs=await q('events','id,title,slug,starts_at','starts_at');
+ let rows=[],sqlMissing=false;
+ try{const {data,error}=await db.rpc('scanner_list_access');if(error)throw error;rows=data||[]}
+ catch(e){sqlMissing=true}
+ const def=new Date(Date.now()+24*3600*1000);
+ const defLocal=new Date(def.getTime()-def.getTimezoneOffset()*60000).toISOString().slice(0,16);
+ m.innerHTML=`<div class="card"><h2>Kit Scanner — temporary volunteer access</h2>
+ <p class="muted">Event organizer / volunteer-ke <b>admin login charai</b> kit collection-er power din. Ekta event select kore label (kar jonno) ar expiry diye code banan — code/link ta take pathiye din. Se link khule participant-er personal QR scan (ba bib type) kore <b>Mark Kit Collected</b> korte parbe, bhul hole <b>Undo</b> kore abar not collected-o korte parbe, live collected/remaining list dekhbe. Code shudhu oi event-er jonno, expiry-r por bondho, ar niche theke jekono somoy <b>Revoke</b> kora jabe. Weekly run check-in ekhon ar nai — eta shudhu event kit collection.</p>
+ ${sqlMissing?'<p class="muted"><b>⚠ Scanner system ekhono activate hoy ni:</b> Supabase SQL Editor-e <b>SCANNER_SQL.sql</b> ekbar run korun, tarpor ekhane code banano jabe.</p>':''}
+ <label>Event</label><select id="sc_ev">${evs.map(e=>`<option value="${e.id}">${esc(e.title)} (${esc(String(e.starts_at||'').slice(0,10))})</option>`).join('')}</select>
+ ${evs.length?'':'<p class="muted">Age Events tab-e ekta event banan.</p>'}
+ <label>Label — kar jonno (organizer/volunteer name)</label><input id="sc_label" placeholder="e.g. Rahim — kit desk 1">
+ <label>Expiry (ei somoy por code bondho)</label><input id="sc_exp" type="datetime-local" value="${defLocal}">
+ <p><button class="orange" onclick="createScannerAccess()" ${sqlMissing||!evs.length?'disabled':''}>Generate scanner code</button></p>
+ <div id="sc_new"></div></div>
+ <div class="card"><h2>Scanner access codes (${rows.length})</h2>
+ ${sqlMissing?'<p class="muted">SCANNER_SQL.sql run korle ekhane sob code-er list ashbe.</p>':table(rows,[['Label',r=>'<b>'+esc(r.label)+'</b>'],['Event',r=>esc(r.event_title)],['State',r=>pill(r.state)],['Expires',r=>esc(String(r.expires_at||'').slice(0,16).replace('T',' '))],['Last used',r=>esc(String(r.last_used_at||'-').slice(0,16).replace('T',' '))],['Action',r=>r.state==='active'?`<button class="small ghost" onclick="revokeScannerAccess('${r.id}')">Revoke</button>`:'-']])}
+ <p class="muted">Code ekbar-i dekhano hoy (security-r jonno hash save thake). Hariye gele purono ta Revoke kore notun banan.</p></div>`;};
+window.createScannerAccess=async()=>{
+ const ev=val('sc_ev'),label=val('sc_label').trim(),exp=val('sc_exp');
+ if(!ev||!label||!exp)return msg('Event, label ar expiry din');
+ const {data,error}=await db.rpc('scanner_create_access',{p_event_id:ev,p_label:label,p_expires_at:new Date(exp).toISOString()});
+ if(error)return err(error);
+ const row=Array.isArray(data)?data[0]:data;
+ const link=location.origin+'/#scanner/'+row.code;
+ const box=document.getElementById('sc_new');
+ box.innerHTML=`<div class="card" style="text-align:center;border:2px solid #f97316"><h2>Scanner code ready ✓</h2>
+ <p class="muted">${esc(label)} · expiry ${esc(String(row.expires_at||'').slice(0,16).replace('T',' '))}<br>Ei code/link ta volunteer-ke pathiye din. <b>Ekhon-i copy korun — pore ar dekhano hobe na.</b></p>
+ <div id="sc_qr_img" style="display:inline-block;background:#fff;padding:10px"></div>
+ <p><b style="font-size:20px;letter-spacing:1px">${esc(row.code)}</b></p>
+ <p class="muted" style="word-break:break-all">${esc(link)}</p>
+ <p><button onclick="navigator.clipboard.writeText('${link}').then(()=>msg('Link copied'))">Copy link</button>
+ <button class="ghost" onclick="navigator.clipboard.writeText('${row.code}').then(()=>msg('Code copied'))">Copy code</button></p></div>`;
+ const draw=()=>{if(window.QRCode)new QRCode(document.getElementById('sc_qr_img'),{text:link,width:220,height:220,correctLevel:QRCode.CorrectLevel.M})};
+ if(window.QRCode)draw();
+ else{const el=document.createElement('script');el.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';el.onload=draw;document.head.appendChild(el)}
+ box.scrollIntoView();msg('Scanner code created for '+label);};
+window.revokeScannerAccess=async id=>{
+ if(!await confirmInline('Ei scanner code ekhoni bondho kore diben? Volunteer ar scan korte parbe na.'))return;
+ const {error}=await db.rpc('scanner_revoke_access',{p_id:id});
+ error?err(error):(msg('Scanner access revoked'),render())};
+
+
+VIEWS.attendance=async m=>{
+ let rows=[],today=[],sqlMissing=false,authMembers=[];
+ try{const r2=await db.rpc('scanner_authorized_members');if(!r2.error)authMembers=r2.data||[]}catch(e){}
+ try{const {data,error}=await db.rpc('attendance_admin_list');if(error)throw error;rows=data?.access||[];today=data?.today||[]}
+ catch(e){sqlMissing=true}
+ const def=new Date(Date.now()+12*3600*1000);
+ const defLocal=new Date(def.getTime()-def.getTimezoneOffset()*60000).toISOString().slice(0,16);
+ m.innerHTML=`<div class="card"><h2>Attendance QR — club run check-in</h2>
+ <p class="muted">Member profile-e permanent QR thakbe (shudhu random code, personal info nai). Volunteer-ke <b>admin login charai</b> attendance scan-er power din: label + expiry diye code baniye link pathiye din. Scan hole attendance sathe sathe boshe, ekjon dine ekbar-i, duplicate hobe na. Attendance badge 10/25/50 automatic unlock hobe.</p>
+ ${sqlMissing?'<p class="muted"><b>⚠ Attendance system ekhono activate hoy ni:</b> Supabase SQL Editor-e <b>ATTENDANCE_QR_SQL.sql</b> ekbar run korun.</p>':''}
+ <label>Label — kar jonno (volunteer name)</label><input id="att_label" placeholder="e.g. Rahim — Friday run">
+ <label>Expiry</label><input id="att_exp" type="datetime-local" value="${defLocal}">
+ <p><button class="orange" onclick="createAttAccess()" ${sqlMissing?'disabled':''}>Generate attendance scanner code</button></p>
+ <div id="att_new"></div></div>
+ <div class="card"><h2>Today's attendance (${today.length})</h2>
+ ${sqlMissing?'<p class="muted">SQL run korle ekhane aajker list ashbe.</p>':today.length?table(today,[['Member',r=>'<b>'+esc(r.name||'')+'</b>'],['ID',r=>esc(r.member_number?('URC-'+String(r.member_number).replace(/\D/g,'').padStart(4,'0')):'-')],['Time',r=>esc(String(r.scanned_at||'').slice(0,16).replace('T',' '))],['Total',r=>esc(r.total||'')]]):'<p class="muted">Aaj ekhono keu check-in kore ni.</p>'}
+ </div>
+ <div class="card"><h2>Attendance scanner codes (${rows.length})</h2>
+ ${sqlMissing?'':table(rows,[['Label',r=>'<b>'+esc(r.label)+'</b>'],['State',r=>pill(r.state)],['Expires',r=>esc(String(r.expires_at||'').slice(0,16).replace('T',' '))],['Last used',r=>esc(String(r.last_used_at||'-').slice(0,16).replace('T',' '))],['Action',r=>r.state==='active'?`<button class="small ghost" onclick="revokeAttAccess('${r.id}')">Revoke</button>`:'-']])}
+ <p class="muted">Code ekbar-i dekhano hoy. Hariye gele Revoke kore notun banan.</p></div>
+ <div class="card"><h2>Authorized member scanners (saved in account)</h2>
+ <p class="muted">Authorize korle oi member profile-e <b>📷 Club Scanner</b> option dekhbe, click korlei scanner khulbe — protidin code/link lagbe na. Revoke korle sathe sathe bondho.</p>
+ ${authMembers.length?table(authMembers,[['Member',r=>'<b>'+esc(r.name||'Member')+'</b>'],['ID',r=>esc(r.member_id||'-')],['Scanner',r=>r.scanner_authorized?'<b style="color:#087f3f">Authorized ✓</b>':'<span class="muted">Not authorized</span>'],['Action',r=>r.scanner_authorized?`<button class="small ghost" onclick="setScannerAuthorized('${r.user_id}',false)">Revoke scanner</button>`:`<button class="small orange" onclick="setScannerAuthorized('${r.user_id}',true)">Authorize scanner</button>`]]):'<p class="muted">SCANNER_AUTHORIZED_AZFIX46_SQL.sql run korle ekhane member list ashbe.</p>'}
+ </div>`;};
+window.setScannerAuthorized=async(uid,on)=>{
+ if(!await confirmInline(on?'Ei member-ke scanner authorize korben? Profile-e scanner option dekhbe.':'Ei member-er scanner access revoke korben?'))return;
+ const {error}=await db.rpc('admin_set_scanner_authorized',{p_user_id:uid,p_authorized:on});
+ error?err(error):(msg(on?'Scanner authorized ✓':'Scanner revoked'),render())};
+window.createAttAccess=async()=>{
+ const label=val('att_label').trim(),exp=val('att_exp');
+ if(!label||!exp)return msg('Label ar expiry din');
+ const {data,error}=await db.rpc('attendance_scanner_create',{p_label:label,p_expires_at:new Date(exp).toISOString()});
+ if(error)return err(error);
+ const row=Array.isArray(data)?data[0]:data;
+ const link=location.origin+'/#scanner/'+row.code;
+ document.getElementById('att_new').innerHTML=`<div class="card" style="text-align:center;border:2px solid #f97316"><h2>Attendance scanner ready ✓</h2>
+ <p class="muted">${esc(label)} · expiry ${esc(String(row.expires_at||'').slice(0,16).replace('T',' '))}<br><b>Ekhon-i copy korun — pore ar dekhano hobe na.</b></p>
+ <p><b style="font-size:20px;letter-spacing:1px">${esc(row.code)}</b></p>
+ <p class="muted" style="word-break:break-all">${esc(link)}</p>
+ <p><button onclick="navigator.clipboard.writeText('${link}').then(()=>msg('Link copied'))">Copy link</button></p></div>`;
+ msg('Attendance scanner code created for '+label);};
+window.revokeAttAccess=async id=>{
+ if(!await confirmInline('Ei attendance scanner code ekhoni bondho kore diben?'))return;
+ const {error}=await db.rpc('attendance_scanner_revoke',{p_id:id});
+ error?err(error):(msg('Attendance access revoked'),render())};
+
+VIEWS.ticker=async m=>{
+ const {data}=await db.from('site_settings').select('*').in('key',['ticker_enabled','ticker_text']);
+ const map={};(data||[]).forEach(r=>map[r.key]=r.value);
+ const on=map.ticker_enabled==='true'||map.ticker_enabled==='on'||map.ticker_enabled==='1';
+ m.innerHTML=`<div class="card"><h2>Scrolling ticker (header-er upore)</h2>
+ <p class="muted">On korle main website-er header-er upore chhoto scrolling strip-e niche lekha text cholbe. Off thakle kichui dekhabe na.</p>
+ <label><input type="checkbox" id="tk_on" ${on?'checked':''} style="width:auto"> Ticker on</label>
+ <label>Ticker text</label><input id="tk_text" value="${esc(map.ticker_text||'')}" placeholder="Ekhane ticker-er lekha likhun">
+ <p><button class="orange" onclick="saveTicker()">Save ticker</button></p></div>`;};
+window.saveTicker=async()=>{
+ const on=document.getElementById('tk_on').checked;
+ const text=document.getElementById('tk_text').value.trim();
+ if(on&&!text)return msg('Ticker on korte age text likhun');
+ const rows=[{key:'ticker_enabled',value:on?'true':'false',updated_at:new Date().toISOString()},
+             {key:'ticker_text',value:text,updated_at:new Date().toISOString()}];
+ const {error}=await db.from('site_settings').upsert(rows);
+ error?err(error):(msg('Ticker '+(on?'on: '+text:'off')),render())};
+
+
+VIEWS.share=async m=>{
+ const {data}=await db.from('site_settings').select('*').in('key',['og_title','og_description','og_image_url','facebook_url','instagram_url','strava_url']);
+ const map={};(data||[]).forEach(r=>map[r.key]=r.value);
+ const title=map.og_title||'The Unity Run Club — URC | Cumilla, Bangladesh';
+ const desc=map.og_description||'Run together, grow together. A friendly running club from Cumilla, Bangladesh, since 2025 — for every level.';
+ const img=map.og_image_url||(location.origin+'/assets/og-share.jpg');
+ m.innerHTML=`<div class="card"><h2>Share preview — WhatsApp / Facebook / Messenger</h2>
+ <p class="muted">Website link share korle je title, description ar chobi dekhabe, seta ekhan theke customize korun. Event link share korle oi event-er nijer title, date, location ar cover photo automatic dekhabe. Preview image best size: <b>1200 × 630</b>.</p>
+ <label>Share title</label><input id="og_title" maxlength="90" value="${esc(title)}">
+ <label>Share description</label><textarea id="og_desc" rows="3" maxlength="220">${esc(desc)}</textarea>
+ <label>Share preview image upload (1200×630 best)</label><input id="og_file" type="file" accept="image/*"><input type="hidden" id="og_img" value="${esc(map.og_image_url||'')}">
+ <div id="og_preview"></div>
+ <h3>WhatsApp-e jemon dekhabe</h3>
+ <div style="max-width:420px;border:1px solid #dde8de;border-radius:14px;overflow:hidden;background:#f0f2f5">
+  <img id="og_wa_img" src="${esc(img)}" style="width:100%;aspect-ratio:1200/630;object-fit:cover;display:block" alt="">
+  <div style="padding:12px 14px"><b id="og_wa_title">${esc(title)}</b><div id="og_wa_desc" class="muted">${esc(desc)}</div><div class="muted" style="font-size:12px;margin-top:6px">theunityrunclub.com</div></div>
+ </div>
+ <p class="muted">Note: WhatsApp/Facebook purono preview cache kore rakhte pare — change-er por notun kore link share korle ba kichukhon pore update dekhabe.</p>
+ <h3>Footer social links — asol link ekhane bosan</h3>
+ <p class="muted">Imran: club-er <b>asol</b> Facebook page/group, Instagram ar Strava club link ekhane paste kore Save korun — taholei website footer-e link dekhabe. Khali rakhle footer-e kichu dekhabe na. Bhul ba onner link bosaben na; link na thakle khali rakhun.</p>
+ <label>Facebook page/group URL (asol club link)</label><input id="soc_fb" placeholder="https://www.facebook.com/…" value="${esc(map.facebook_url||'')}">
+ <label>Instagram profile URL (asol club link)</label><input id="soc_ig" placeholder="https://www.instagram.com/…" value="${esc(map.instagram_url||'')}">
+ <label>Strava club URL (strava.com/clubs/…)</label><input id="soc_st" placeholder="https://www.strava.com/clubs/…" value="${esc(map.strava_url||'')}">
+ <p><button class="orange" onclick="saveSharePreview()">Save share preview + social links</button></p></div>`;
+ const upd=()=>{document.getElementById('og_wa_title').textContent=document.getElementById('og_title').value;document.getElementById('og_wa_desc').textContent=document.getElementById('og_desc').value};
+ document.getElementById('og_title').addEventListener('input',upd);document.getElementById('og_desc').addEventListener('input',upd);
+ const f=document.getElementById('og_file');f.addEventListener('change',()=>{const file=f.files?.[0];if(file){const u=URL.createObjectURL(file);document.getElementById('og_wa_img').src=u;showImgPreview('og_preview',u)}});
+};
+window.saveSharePreview=async()=>{
+ let img=document.getElementById('og_img').value.trim();
+ const f=document.getElementById('og_file').files?.[0];
+ if(f){
+  if(f.size>8*1024*1024)return msg('Image 8MB-er beshi hobe na');
+  const path='share/og-'+Date.now()+'-'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+  const up=await db.storage.from('event-photos').upload(path,f,{contentType:f.type||'image/jpeg'});
+  if(up.error)return err(up.error);
+  img=db.storage.from('event-photos').getPublicUrl(path).data.publicUrl;
+ }
+ const rows=[
+  {key:'og_title',value:document.getElementById('og_title').value.trim(),updated_at:new Date().toISOString()},
+  {key:'og_description',value:document.getElementById('og_desc').value.trim(),updated_at:new Date().toISOString()},
+  {key:'og_image_url',value:img,updated_at:new Date().toISOString()},
+  {key:'facebook_url',value:document.getElementById('soc_fb').value.trim(),updated_at:new Date().toISOString()},
+  {key:'instagram_url',value:document.getElementById('soc_ig').value.trim(),updated_at:new Date().toISOString()},
+  {key:'strava_url',value:document.getElementById('soc_st').value.trim(),updated_at:new Date().toISOString()}];
+ const {error}=await db.from('site_settings').upsert(rows);
+ error?err(error):(msg('Share preview save hoyeche ✓'),render());
+};
+
+/* SEO, session recording (Microsoft Clarity), WhatsApp/email
+   update subscribers, push subscribers and shared locations.
+   Clarity only ever loads on the website after a visitor taps
+   Accept on the consent banner AND a real project ID is saved
+   here. Push sending needs a VAPID key pair + server sender;
+   until then subscriptions/permissions are recorded honestly. */
+VIEWS.growth=async m=>{
+ const soft=async fn=>{try{return await fn()}catch(e){return null}};
+ const settings=await soft(async()=>{const {data,error}=await db.from('site_settings').select('*').in('key',['clarity_project_id','vapid_public_key']);if(error)throw error;return data})||[];
+ const map={};settings.forEach(r=>map[r.key]=r.value);
+ const subs=await soft(()=>q('update_subscribers'));
+ const pushes=await soft(()=>q('push_subscriptions'));
+ const locs=await soft(()=>q('visitor_locations'));
+ const visitLocs=await soft(async()=>{const {data,error}=await db.from('site_visits').select('*').not('latitude','is',null).order('created_at',{ascending:false}).limit(200);if(error)throw error;return data});
+ const allLocs=[...(visitLocs||[]),...(locs||[])].sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+ window._updateSubs=subs||[];
+ const fmt=iso=>{try{return new Date(iso).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Dhaka'})}catch(e){return String(iso||'-')}};
+ const sqlNote='<p class="muted">Table ekhono na thakle Supabase SQL Editor-e <b>SEO_CONSENT_UPDATES_SQL.sql</b> ekbar run korun. SQL run na kora porjonto website thikmoto cholbe, sudhu ei list-gulo save hobe na.</p>';
+ m.innerHTML=`
+ <div class="card"><h2>SEO / AEO / GEO — search-e show kora</h2>
+ <p class="muted">Website-e bosano ache: prottek page-er title/description, canonical, Open Graph/Twitter share preview, structured data (SportsOrganization, WebSite, FAQ, Event, Breadcrumb), <b>/robots.txt</b>, <b>/sitemap.xml</b> (published event shoho automatic) ar AI search-er jonno <b>/llms.txt</b>. FAQ section-e soja proshno-uttor ache, jate Google/AI answer-e club-er naam ashe.</p>
+ <p class="muted"><b>Apnar kaj (ekbar):</b> Google Search Console-e <b>theunityrunclub.com</b> add kore sitemap submit korun: <b>https://theunityrunclub.com/sitemap.xml</b> — tahole Google page-gulo druto index korbe. Bing Webmaster Tools-eo eki sitemap dewa jay.</p>
+ <p><a href="/robots.txt" target="_blank" rel="noopener">robots.txt dekhun</a> · <a href="/sitemap.xml" target="_blank" rel="noopener">sitemap.xml dekhun</a> · <a href="/llms.txt" target="_blank" rel="noopener">llms.txt dekhun</a></p></div>
+ <div class="card"><h2>Session recording — Microsoft Clarity (free)</h2>
+ <p class="muted">Visitor website-e kothay click/scroll korlo, kon page theke kon page-e gelo — video-r moto replay ar heatmap dekhte parben. <b>Recording sudhu tokhoni cholbe jokhon visitor consent banner-e Accept korbe</b> ar niche apnar Clarity project ID save thakbe. ID na thakle kichui load hobe na.</p>
+ <p class="muted"><b>Free ID pawar upay:</b> clarity.microsoft.com-e giye Microsoft/Google account diye sign in korun → “Add new project” → website <b>theunityrunclub.com</b> din → project-er Settings / setup page-e <b>Project ID</b> (chhoto code) paben. Oi ID-ta niche bosiye save korun. Clarity project settings-e <b>Masking: Strict</b> rekhe din, jate password/personal lekha recording-e na ashe.</p>
+ <label>Clarity project ID</label><input id="clarity_id" maxlength="30" value="${esc(map.clarity_project_id||'')}" placeholder="e.g. abc123xyz9">
+ <p class="muted">${map.clarity_project_id?'Status: ID save ache ✓ — Accept kora visitor-der recording Clarity dashboard-e jabe.':'Status: ID ekhono bosano nai — recording off ache. ID bosalei on hobe (Accept kora visitor-der jonno).'}</p>
+ <p><button class="orange" onclick="saveClarityId()">Save Clarity ID</button></p></div>
+ <div class="card"><h2>WhatsApp / email update subscribers (${subs?subs.length:'—'})</h2>
+ ${subs?table(subs,[['Name',r=>esc(r.name)],['WhatsApp',r=>esc(r.whatsapp||'-')],['Email',r=>esc(r.email||'-')],['Consent',r=>pill(r.consent?'yes':'no')],['Joined (BD time)',r=>esc(fmt(r.created_at))],['Action',r=>`<button class="small ghost" onclick="delRow('update_subscribers','${r.id}')">Delete</button>`]]):sqlNote}
+ ${subs&&subs.length?'<p><button class="ghost" onclick="exportUpdateSubs()">CSV export — WhatsApp/email list download</button></p>':''}
+ <p class="muted">Era nije form-e tick diye permission diyeche. WhatsApp-e pathate CSV list theke number niye apnar WhatsApp theke message korun — website theke automatic WhatsApp pathano hoy na.</p></div>
+ <div class="card"><h2>Push notification subscribers (${pushes?pushes.length:'—'})</h2>
+ ${pushes?table(pushes,[['Status',r=>pill(r.status)],['Endpoint',r=>esc(r.endpoint?String(r.endpoint).slice(0,60)+'…':'permission only — no endpoint yet')],['Joined (BD time)',r=>esc(fmt(r.created_at))],['Action',r=>`<button class="small ghost" onclick="delRow('push_subscriptions','${r.id}')">Delete</button>`]]):sqlNote}
+ <p class="muted"><b>Push pathate ja lagbe:</b> ekta VAPID key pair (public + private) ar server theke pathanor setup. Public key niche bosale visitor-ra real push subscription korte parbe; private key kokhono website-e bosaben na — ota server-e thakbe. Key na thakle sudhu browser permission record hoy, push pathano jay na — eta lukano hocche na.</p>
+ <label>VAPID public key (thakle)</label><input id="vapid_pub" maxlength="200" value="${esc(map.vapid_public_key||'')}" placeholder="VAPID public key">
+ <p><button class="orange" onclick="saveVapidKey()">Save VAPID public key</button></p></div>
+ <div class="card"><h2>Automatic email — noreply@theunityrunclub.com</h2>
+ <p class="muted">Account verify/forgot: Supabase Auth SMTP (Resend). Interest, sponsor, contact, volunteer, jersey notify, news submit/approve/decline: website worker /api/confirm-email diye Resend. Cloudflare Pages Production env-e <b>RESEND_API_KEY</b> + <b>SUPABASE_SERVICE_ROLE_KEY</b> (duita-i Secret) na thakle mail jabe na — form save hobe, kintu email hobe na.</p>
+ <p><button class="orange" onclick="sendMailTest()">Send check email to admin@example.com</button> <button class="ghost" onclick="checkMailStatus()">Check mail setup</button></p>
+ <p class="muted" id="mail_test_status"></p></div>
+ <div class="card"><h2>Send push notification</h2>
+ <p class="muted">Subscribed device: <b>${(pushes||[]).filter(r=>r.endpoint).length}</b> (endpoint shoho). Jara sudhu browser permission diyeche kintu endpoint nai (permission_only), tara push pabe na — VAPID public key save korar por tader abar website theke "Turn on push notifications" chapte hobe.</p>
+ <label>Title *</label><input id="push_title" maxlength="120" placeholder="Next run — Cumilla">
+ <label>Message *</label><textarea id="push_body" rows="3" maxlength="500" placeholder="Club news..."></textarea>
+ <label>Link (website-er page)</label><input id="push_link" maxlength="200" value="/" placeholder="/runs">
+ <p><button class="orange" onclick="sendPush()">Send push to all subscribed</button></p>
+ <p class="muted" id="push_send_status"></p>
+ <p class="muted"><b>Push pathano chalu korte (ekbar setup):</b><br>
+ 1) Computer-e <b>npx web-push generate-vapid-keys</b> chalale ek jora VAPID key paben (public + private).<br>
+ 2) <b>Public key</b>-ta uporer "VAPID public key" ghore bosiye save korun — visitor-ra tokhon real subscription korte parbe.<br>
+ 3) Cloudflare Pages project (unity-run-club) → Settings → Environment variables → Production-e bosan:<br>
+ &nbsp;&nbsp;• <b>VAPID_PUBLIC_KEY</b> = eki public key<br>
+ &nbsp;&nbsp;• <b>VAPID_PRIVATE_KEY</b> = private key (Secret/encrypted hishebe; kokhono website/admin-e bosaben na)<br>
+ &nbsp;&nbsp;• <b>SUPABASE_SERVICE_ROLE_KEY</b> = Supabase project-er service_role key (Secret/encrypted; Supabase → Settings → API theke)<br>
+ &nbsp;&nbsp;• <b>VAPID_SUBJECT</b> (optional) = mailto:apnar-email<br>
+ &nbsp;&nbsp;• <b>PUSH_ADMIN_EMAILS</b> (optional) = admin email, comma diye ekadhik<br>
+ 4) Env var bosanor por ekbar redeploy korun. Tarpor ekhan theke Send push kaj korbe. Setup na thakle button chaple konta baki ache seta soja bole dibe — fake success dekhabe na.</p></div>
+ <div class="card"><h2>Shared exact locations (${allLocs.length})</h2>
+ <p class="muted">Sudhu jara nije “Share my location” button-e chap diye browser-e Allow koreche, tader location ekhane ashe. Automatic karo location neya hoy na.</p>
+ ${allLocs.length?table(allLocs,[['When (BD time)',r=>esc(fmt(r.created_at))],['Latitude',r=>esc(r.latitude)],['Longitude',r=>esc(r.longitude)],['Accuracy',r=>esc(r.accuracy_m?('±'+r.accuracy_m+' m'):'-')],['Map',r=>`<a href="https://www.google.com/maps?q=${encodeURIComponent(r.latitude+','+r.longitude)}" target="_blank" rel="noopener">Map-e dekhun</a>`]]):'<p class="muted">Ekhono keu location share kore nai.'+(visitLocs===null&&locs===null?' Table na thakle SEO_CONSENT_UPDATES_SQL.sql run korun.':'')+'</p>'}
+ </div>`;
+};
+window.saveClarityId=async()=>{
+ const id=document.getElementById('clarity_id').value.trim();
+ if(id&&!/^[a-z0-9]{6,20}$/i.test(id))return msg('Clarity project ID thik mone hocche na — sudhu letter/number-er chhoto code-ta bosan.');
+ const {error}=await db.from('site_settings').upsert({key:'clarity_project_id',value:id,updated_at:new Date().toISOString()});
+ error?err(error):(msg(id?'Clarity ID save hoyeche ✓ Accept kora visitor-der recording ekhon theke Clarity-te jabe.':'Clarity ID sorano hoyeche — recording off.'),render())};
+window.saveVapidKey=async()=>{
+ const key=document.getElementById('vapid_pub').value.trim();
+ const {error}=await db.from('site_settings').upsert({key:'vapid_public_key',value:key,updated_at:new Date().toISOString()});
+ error?err(error):(msg(key?'VAPID public key save hoyeche ✓ Visitor-ra ekhon real push subscription korte parbe.':'VAPID public key sorano hoyeche.'),render())};
+window.checkMailStatus=async()=>{const el=document.getElementById('mail_test_status');try{const r=await fetch('/api/mail-status');const d=await r.json();el.textContent='Resend key: '+(d.resend_configured?(d.resend_key_format_ok===false?'ache kintu format vul ✗ (re_ diye shuru na)':'ache ✓'):'NAI ✗')+' · Service role key: '+(d.service_role_configured?(d.service_role_format_ok===false?'ache kintu format vul ✗':'ache ✓'):'NAI ✗')+' · Payment SMS secret: '+(d.payment_sms_configured?'ache ✓':'NAI ✗')+' · From: '+d.from;}catch(e){el.textContent='Status check hoy ni — live website theke admin khulun.'}};
+window.sendMailTest=async()=>{const el=document.getElementById('mail_test_status');el.textContent='Check email pathano hocche…';try{const {data}=await db.auth.getSession();const token=data&&data.session?data.session.access_token:'';const r=await fetch('/api/confirm-email',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({kind:'mail-test'})});const d=await r.json().catch(()=>({}));el.textContent=d.sent?'Check email geche ✓ admin@example.com inbox/spam check korun.':'Check email jay ni: '+(d.error||r.status)+(d.status?' (status '+d.status+')':'')+(d.detail?' — '+d.detail:'')+(d.error==='not_configured'?' — Cloudflare-e RESEND_API_KEY + SUPABASE_SERVICE_ROLE_KEY bosate hobe.':'');}catch(e){el.textContent='Check email jay ni — live website theke admin khulun.'}};
+window.sendPush=async()=>{
+ const title=document.getElementById('push_title').value.trim();
+ const body=document.getElementById('push_body').value.trim();
+ const link=document.getElementById('push_link').value.trim()||'/';
+ const status=document.getElementById('push_send_status');
+ if(!title||!body)return msg('Push title ar message lagbe');
+ if(!(await confirmDialog('Send push?','Sob subscribed device-e ei notification jabe: "'+title+'"','Send')))return;
+ status.textContent='Pathano hocche…';
+ try{
+  const {data}=await db.auth.getSession();
+  const token=data&&data.session?data.session.access_token:'';
+  const res=await fetch('/api/send-push',{method:'POST',
+   headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+   body:JSON.stringify({title,body,url:link})});
+  const out=await res.json().catch(()=>({}));
+  if(res.status===501){
+   const missing=(out.missing||[]).join(', ');
+   status.textContent='Push ekhono chalu hoy nai — Cloudflare-e ei env var baki ache: '+missing+'. Uporer setup step follow korun.';
+   return msg('Push setup baki: '+missing,'bad');
+  }
+  if(!res.ok){
+   status.textContent='Push pathano jay nai ('+(out.error||res.status)+').';
+   return msg('Push pathano jay nai: '+(out.error||res.status),'bad');
+  }
+  status.textContent='Push pathano hoyeche ✓ '+(out.sent||0)+' device-e geche, '+(out.failed||0)+' fail, mot subscribed '+(out.total||0)+'.'+(out.note?' '+out.note:'');
+  msg('Push sent: '+(out.sent||0)+'/'+(out.total||0));
+ }catch(e){
+  status.textContent='Push pathano jay nai — website-er live address theke admin khule chesta korun.';
+  msg('Push pathano jay nai: '+(e&&e.message||e),'bad');
+ }};
+window.exportUpdateSubs=()=>{
+ const rows=window._updateSubs||[];if(!rows.length)return msg('Export korar moto subscriber nai.');
+ const cell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const csv=['name,whatsapp,email,consent,joined_at'].concat(rows.map(r=>[r.name,r.whatsapp,r.email,r.consent?'yes':'no',r.created_at].map(cell).join(','))).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='urc-update-subscribers.csv';a.click();URL.revokeObjectURL(a.href);};
+
+/* Visitors & Logins: who visited the website (country/city is
+   approximate, from IP; guests have no name/phone) and who logged
+   in (name/email from their account). Data comes from site_visits
+   + login_events (VISITOR_TRACKING_SQL.sql, plus visitor_id /
+   user_name from VISITOR_ID_SQL.sql). Tracking started
+   24 Dec 2026 — earlier visitors were never recorded and cannot
+   be shown. All times Bangladesh time (Asia/Dhaka).
+   Nothing is invented: empty tables show empty states. */
+
+VIEWS.accounts=async m=>{
+ let authRows=null,authErr='';
+ try{const {data,error}=await db.rpc('admin_list_accounts');if(error)throw error;authRows=data||[]}catch(e){authErr=e.message||String(e)}
+ let profiles=[];try{profiles=await q('member_profiles')}catch(e){}
+ const byId={};profiles.forEach(r=>byId[r.user_id]=r);
+ let rows;
+ if(authRows){rows=authRows.map(a=>{const pr=byId[a.user_id]||{};return{user_id:a.user_id,email:a.email||pr.email||'',name:a.name||pr.display_name||'',member_number:pr.member_number||'',status:pr.status||'account',created_at:a.created_at||pr.created_at,strava:!!(pr.strava_athlete_name||pr.strava_connected_at)}})}
+ else rows=profiles.map(pr=>({user_id:pr.user_id,email:pr.email||'',name:pr.display_name||'',member_number:pr.member_number||'',status:pr.status||'',created_at:pr.created_at,strava:!!(pr.strava_athlete_name||pr.strava_connected_at)}));
+ rows.sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||'')));
+ window._accounts=rows;
+ const gmail=rows.filter(r=>/@gmail\.com$/i.test(r.email||'')).length;
+ m.innerHTML=`<div class="card"><h2>Accounts — mot koto account khola hoyeche</h2>
+ <div class="grid"><div class="card"><div class="num" style="font-size:44px">${rows.length}</div><b>Mot account</b></div><div class="card"><div class="num" style="font-size:44px">${gmail}</div><b>Gmail diye account</b></div><div class="card"><div class="num" style="font-size:44px">${rows.filter(r=>r.status==='approved').length}</div>Official member</div><div class="card"><div class="num" style="font-size:44px">${rows.filter(r=>r.status==='pending').length}</div>Pending</div></div>
+ <p class="muted">Ekhane <b>shudhu account list</b> — prottek account ekbar. Ke kokhon login korlo seta alada <b>Login History</b> tab-e.</p>
+ ${authErr?'<p class="muted"><b>Note:</b> sob Gmail account dekhte Supabase-e <b>ACCOUNTS_SQL.sql</b> ekbar run korun. Ekhon member profile theke list dekhacche.</p>':''}
+ <p><input id="accSearch" type="search" placeholder="Search name / Gmail / URC number…" style="max-width:420px"> <button class="ghost" onclick="exportAccounts()">Export CSV</button></p>
+ <div id="accTable"></div></div>`;
+ const draw=f=>{const list=rows.filter(r=>!f||JSON.stringify(r).toLowerCase().includes(f));
+  document.getElementById('accTable').innerHTML=table(list,[['Name',r=>'<b>'+esc(r.name||'(name nai)')+'</b>'],['Member ID',r=>esc(r.member_number?('URC-'+String(r.member_number).replace(/\D/g,'').padStart(4,'0')):'-')],['Gmail / Email',r=>esc(r.email||'-')],['Account khola',r=>esc(String(r.created_at||'').slice(0,10))],['Status',r=>pill(r.status)],['Strava',r=>r.strava?'Connected ✓':'-']])};
+ draw('');document.getElementById('accSearch').oninput=e=>draw(e.target.value.trim().toLowerCase());
+};
+window.exportAccounts=()=>{const rows=window._accounts||[];const cell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const csv=['name,member_id,email,created_at,status,strava'].concat(rows.map(r=>[r.name,r.member_number,r.email,r.created_at,r.status,r.strava?'yes':'no'].map(cell).join(','))).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='urc-accounts.csv';a.click();URL.revokeObjectURL(a.href)};
+VIEWS.loginhistory=async m=>{
+ let rows=[],err='';try{const {data,error}=await db.from('login_events').select('*').order('created_at',{ascending:false}).limit(500);if(error)throw error;rows=data||[]}catch(e){err=e.message||String(e)}
+ m.innerHTML=`<div class="card"><h2>Login History — ke kokhon login korlo</h2>
+ <p class="muted">Eta <b>prottek login-er record</b>, account list na. Account list dekhte <b>Accounts</b> tab.</p>
+ ${err?'<p class="muted">Login history load hoy ni: '+esc(err)+'</p>':table(rows,[['Somoy',r=>esc(String(r.created_at||'').slice(0,16).replace('T',' '))],['Name',r=>esc(r.name||'-')],['Email',r=>esc(r.email||r.phone||'-')],['Type',r=>pill(r.event_type||'login')],['Device',r=>esc(r.device||'-')],['Kotha theke',r=>esc(r.source||'website')]])}
+ </div>`};
+
+VIEWS.visitors=async m=>{
+ const TZ='Asia/Dhaka';
+ const fmt=iso=>{try{return new Date(iso).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:TZ})}catch(e){return String(iso||'-')}};
+ /* Dhaka calendar helpers (Dhaka is UTC+6, no daylight saving). */
+ const dhakaYMD=(d=new Date())=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);return p};
+ const keyOf=iso=>dhakaYMD(new Date(iso));
+ const hourOf=iso=>{try{return parseInt(new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',hourCycle:'h23'}).format(new Date(iso)),10)%24}catch(e){return 0}};
+ const shiftKey=(key,days)=>{const d=new Date(key+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)};
+ const startISO=key=>new Date(key+'T00:00:00+06:00').toISOString();
+ const todayKey=dhakaYMD(), ydayKey=shiftKey(todayKey,-1);
+ const last7Key=shiftKey(todayKey,-6), last30Key=shiftKey(todayKey,-29), last14Key=shiftKey(todayKey,-13);
+ const countRange=async(table,fromKey,toKey,col,val)=>{let qy=db.from(table).select('*',{count:'exact',head:true});if(fromKey)qy=qy.gte('created_at',startISO(fromKey));if(toKey)qy=qy.lt('created_at',startISO(shiftKey(toKey,1)));if(col)qy=qy.eq(col,val);const {count,error}=await qy;if(error)throw error;return count||0};
+ const ago=iso=>{const ms=Date.now()-new Date(iso).getTime();if(!(ms>=0))return '';const min=Math.floor(ms/60000);if(min<1)return 'ekhoni';if(min<60)return min+' min age';const h=Math.floor(min/60);if(h<24)return h+' ghonta age';const d=Math.floor(h/24);return d+' din age'};
+ const hourLabel=h=>{const f=x=>x===0?'12 AM':x<12?x+' AM':x===12?'12 PM':(x-12)+' PM';return f(h)+'–'+f((h+1)%24)};
+ const hourShort=h=>h===0?'12a':h<12?h+'a':h===12?'12p':(h-12)+'p';
+ let visits30=[],recentVisits=[],logins=[],totalVisits=0,todayVisits=0,ydayVisits=0,weekVisits=0,monthVisits=0,totalLogins=0,newAccounts=0,loadError='';
+ try{
+  totalVisits=await countRange('site_visits');
+  todayVisits=await countRange('site_visits',todayKey,todayKey);
+  ydayVisits=await countRange('site_visits',ydayKey,ydayKey);
+  weekVisits=await countRange('site_visits',last7Key,todayKey);
+  monthVisits=await countRange('site_visits',last30Key,todayKey);
+  /* Last-30-days rows for charts/tops, paged (PostgREST caps a page). */
+  for(let page=0;page<20;page++){
+   const v=await db.from('site_visits').select('*').gte('created_at',startISO(last30Key)).order('created_at',{ascending:false}).range(page*1000,page*1000+999);
+   if(v.error)throw v.error;
+   visits30=visits30.concat(v.data||[]);
+   if(!v.data||v.data.length<1000)break;
+  }
+  const rv=await db.from('site_visits').select('*').order('created_at',{ascending:false}).limit(100);
+  if(rv.error)throw rv.error;recentVisits=rv.data||[];
+  totalLogins=await countRange('login_events');
+  newAccounts=await countRange('login_events',null,null,'event_type','signup');
+  const l=await db.from('login_events').select('*').order('created_at',{ascending:false}).limit(500);
+  if(l.error)throw l.error;logins=l.data||[];
+ }catch(e){loadError=(e&&e.message)||String(e)}
+ if(loadError){
+  m.innerHTML=`<div class="card"><h2>Visitors &amp; Logins</h2>
+  <p class="muted">Tracking data ekhono load hocche na. Supabase SQL Editor-e <b>VISITOR_TRACKING_SQL.sql</b> file-ta ekbar run korun — tarpor theke website visit ar login ekhane dekhabe. SQL run korar ager visit/login record hobe na, ar website ekhon-o thikmoto cholche (tracking soft-fail kore).</p>
+  <p class="muted">Error: ${esc(loadError)}</p>
+  <p><button class="ghost" onclick="render()">Refresh</button></p></div>`;
+  return;
+ }
+ const hasVisitorId=visits30.some(r=>r.visitor_id);
+ const unique30=new Set(visits30.map(r=>r.visitor_id).filter(Boolean)).size;
+ const uniqueToday=new Set(visits30.filter(r=>keyOf(r.created_at)===todayKey).map(r=>r.visitor_id).filter(Boolean)).size;
+ const uniqueMembers=new Set(logins.map(r=>r.user_id).filter(Boolean)).size;
+ const guest30=visits30.filter(r=>!r.user_email&&!r.user_id).length;
+ /* Hour chart: today vs last 7 days (Bangladesh time). */
+ const hoursToday=Array(24).fill(0),hours7=Array(24).fill(0);
+ visits30.forEach(r=>{const k=keyOf(r.created_at),h=hourOf(r.created_at);if(k===todayKey)hoursToday[h]++;if(k>=last7Key&&k<=todayKey)hours7[h]++});
+ const peakOf=arr=>arr.reduce((best,c,i)=>c>arr[best]?i:best,0);
+ const peak7=peakOf(hours7),peakT=peakOf(hoursToday);
+ const maxHour=Math.max(1,...hours7,...hoursToday);
+ const hourCols=hours7.map((c7,h)=>{
+  const ct=hoursToday[h];
+  return `<div class="col" title="${hourLabel(h)} Bangladesh time — ajke ${ct} visit, last 7 dine ${c7} visit"><div class="val">${h===peak7&&c7>0?c7:''}</div><div class="bars"><div class="bar ${h===peak7&&c7>0?'peak7':''}" style="height:${Math.max(2,Math.round(c7/maxHour*100))}%"></div><div class="bar today ${h===peakT&&ct>0?'peakt':''}" style="height:${Math.max(2,Math.round(ct/maxHour*100))}%"></div></div><small>${h%3===0?hourShort(h):''}</small></div>`;
+ }).join('');
+ /* Day chart: last 14 days. */
+ const dayKeys=Array.from({length:14},(_,i)=>shiftKey(last14Key,i));
+ const dayCounts=dayKeys.map(k=>visits30.filter(r=>keyOf(r.created_at)===k).length);
+ const peakDay=peakOf(dayCounts),maxDay=Math.max(1,...dayCounts);
+ const dayLabel=k=>{const d=new Date(k+'T12:00:00Z');return d.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})+'<br>'+d.getUTCDate()+' '+d.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})};
+ const dayCols=dayKeys.map((k,i)=>`<div class="col" title="${k}: ${dayCounts[i]} visit${k===todayKey?' (ajke, din ekhono shesh hoy nai)':''}"><div class="val">${dayCounts[i]>0?dayCounts[i]:''}</div><div class="bars"><div class="bar ${i===peakDay&&dayCounts[i]>0?'peak7':''} ${k===todayKey?'today':''}" style="height:${Math.max(2,Math.round(dayCounts[i]/maxDay*100))}%"></div></div><small>${dayLabel(k)}</small></div>`).join('');
+ const top=(rows,keyFn,n=8)=>{const map=new Map();rows.forEach(r=>{const k=String(keyFn(r)||'').trim()||'Unknown';map.set(k,(map.get(k)||0)+1)});return [...map.entries()].sort((a,b)=>b[1]-a[1]).slice(0,n)};
+ const barCard=(title,entries,total)=>`<div class="card"><h3>${title}</h3>${entries.length?entries.map(([k,c])=>`<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${esc(k)}</span><b>${c}${total?' ('+Math.round(c/total*100)+'%)':''}</b></div><div style="height:8px;background:#e8f3ea;border-radius:99px"><div style="height:8px;border-radius:99px;background:#0e7a46;width:${total?Math.max(2,Math.round(c/total*100)):0}%"></div></div></div>`).join(''):'<p class="muted">Last 30 dine kono visit record hoy nai.</p>'}</div>`;
+ const deviceEntries=['mobile','desktop','tablet'].map(d=>[d==='mobile'?'Mobile phone':d==='desktop'?'Computer':'Tablet',visits30.filter(r=>r.device===d).length]).filter(([,c])=>c>0);
+ const place=r=>[r.city,r.country].filter(Boolean).join(', ')||'Unknown jayga';
+ const whoVisit=r=>{
+  if(r.user_name||r.user_email)return `<b>${esc(r.user_name||r.user_email)}</b>${r.user_name&&r.user_email?'<br><span class="muted">'+esc(r.user_email)+'</span>':''}<br><span class="pill">Login kora</span>`;
+  return `<b>Guest</b><br><span class="muted">Login kore nai — naam/phone paowa jay na</span>`;
+ };
+ const emptyNote=totalVisits===0?`<div class="peak-line">Ekhono kono visit record hoy nai. Tracking shuru hoyeche 24 Dec 2026 theke — website-e keu dhuklei ekhane dekhabe. Er ager visitor dekha jabe na, karon tokhon record rakha hoto na.</div>`:'';
+ const uniqueCard=hasVisitorId
+  ?`<div class="card"><div class="num">${unique30}</div>Unique visitors — last 30 din<br><span class="muted">alada phone/browser motamuti ekbar kore gona; ajke ${uniqueToday} jon</span></div>`
+  :`<div class="card"><div class="num">${totalVisits===0?0:'—'}</div>Unique visitors<br><span class="muted">${visits30.length?'Eita chalu korte Supabase-e VISITOR_ID_SQL.sql ekbar run korun. Tarpor theke alada visitor gona hobe.':'Visit asha shuru hole unique visitor-o gona hobe.'}</span></div>`;
+ m.innerHTML=`
+ <div class="card"><h2>Visitors &amp; Logins — ke elo, kokhon traffic beshi</h2>
+ <div class="vis-guide">
+  <p><b>Kivabe check korben:</b> alada kichu lagbe na — ei tab-ei sob ache. Niche dekhben ajke/gotokal koto visit elo, <b>kon somoye traffic sobcheye beshi</b>, ke website-e dhuklo, ar ke login korlo. Sob somoy <b>Bangladesh time</b>-e.</p>
+  <p><b>Visit mane</b> ekta page khola — ekjon manush 3 ta page dekhle 3 ta visit. <b>Unique visitor mane</b> alada phone/browser motamuti ekbar kore gona.</p>
+  <p>Login kora manush-er <b>naam/email</b> dekhabe. Login na kora guest-er naam ba phone number paowa jay na — tader sudhu motamuti desh/shohor (IP theke approximate), phone na computer, ar kon page dekhlo seta dekhabe.</p>
+  <p><b>Tracking shuru 24 Dec 2026 theke.</b> Er ager visitor dekha jabe na — tokhon record rakha hoto na. Ekhon theke data jomte thakbe; koyek din gele peak time porishkar bujhben.</p>
+ </div>
+ ${emptyNote}
+ <p><button class="ghost" onclick="render()">Refresh — notun data dekhun</button></p></div>
+ <div class="grid">
+  <div class="card"><div class="num">${todayVisits}</div><b>Ajke</b> — visits today<br><span class="muted">Bangladesh time, din ekhono cholche</span></div>
+  <div class="card"><div class="num">${ydayVisits}</div><b>Gotokal</b> — visits yesterday</div>
+  <div class="card"><div class="num">${weekVisits}</div><b>Last 7 din</b> — visits (ajke shoho)</div>
+  <div class="card"><div class="num">${monthVisits}</div><b>Last 30 din</b> — visits (ajke shoho)</div>
+  <div class="card"><div class="num">${totalVisits}</div><b>Mot visits</b> — tracking shuru theke</div>
+  ${uniqueCard}
+  <div class="card"><div class="num">${totalLogins}</div>Mot login record<br><span class="muted">${uniqueMembers} jon member login korechen${totalLogins>logins.length?' (latest '+logins.length+' login theke)':''}</span></div>
+  <div class="card"><div class="num">${newAccounts}</div>Notun account (first login)</div>
+  <div class="card"><div class="num">${guest30}</div>Guest visits — last 30 din<br><span class="muted">login na kore dekheche; baki ${Math.max(0,visits30.length-guest30)} visit login kora member-er</span></div>
+ </div>
+ <div class="card"><h2>Kon somoye traffic beshi? (Bangladesh time)</h2>
+ ${weekVisits>0?`<p class="peak-line">Most traffic: ${hourLabel(peak7)} Bangladesh time — last 7 dine oi ghontay ${hours7[peak7]} visit esheche.${todayVisits>0?` Ajke ekhon porjonto sobcheye beshi ${hourLabel(peakT)} (${hoursToday[peakT]} visit).`:''}<br><span style="font-weight:600;font-size:14px">Post ba share korar jonno ei somoy-ta valo hote pare — tokhon beshi manush website-e thake.</span></p>`:'<p class="muted">Last 7 dine kono visit record hoy nai. Visit asha shuru hole ekhane dekhabe kon ghontay traffic sobcheye beshi.</p>'}
+ <div class="legend"><span><i style="background:#0e7a46"></i>Last 7 din (mot)</span><span><i style="background:#f97316"></i>Ajke</span></div>
+ <div class="chart" role="img" aria-label="Traffic by hour, Bangladesh time. Peak last 7 days ${hourLabel(peak7)} with ${hours7[peak7]} visits.">${hourCols}</div>
+ <p class="muted">Prottek jora bar ek ghonta (12a = raat 12ta, 12p = dupur 12ta). Bar-e chap dile / mouse rakhle oi ghontar visit songkhya dekhabe.</p></div>
+ <div class="card"><h2>Last 14 din — protidin koto visit</h2>
+ ${dayCounts.some(c=>c>0)?`<p class="peak-line">Sobcheye beshi visit: ${dayLabel(dayKeys[peakDay]).replace('<br>',' ')} — ${dayCounts[peakDay]} visit.</p>`:'<p class="muted">Last 14 dine kono visit record hoy nai.</p>'}
+ <div class="chart day-chart" role="img" aria-label="Visits per day, last 14 days">${dayCols}</div>
+ <p class="muted">Komola bar = ajke (din ekhono shesh hoy nai, tai kom dekhate pare).</p></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+  ${barCard('Top countries — last 30 din',top(visits30,r=>r.country),visits30.length)}
+  ${barCard('Top cities — last 30 din',top(visits30,r=>r.city?(r.city+(r.country?', '+r.country:'')):''),visits30.length)}
+  ${barCard('Top pages — last 30 din',top(visits30,r=>r.page),visits30.length)}
+  ${barCard('Phone / computer — last 30 din',deviceEntries,visits30.length)}
+ </div>
+ <div class="card"><h2>Ke elo — recent visits (${recentVisits.length}${totalVisits>recentVisits.length?' of '+totalVisits:''}, newest first)</h2>
+ ${recentVisits.length?recentVisits.map(r=>`<div class="who-row"><div><div class="when">${esc(fmt(r.created_at))}</div><div class="ago">${esc(ago(r.created_at))}</div><div class="muted">Bangladesh time</div></div><div>${whoVisit(r)}</div><div><b>${esc(r.page||'-')}</b> page<br><span class="muted">${esc(place(r))} · ${esc(r.device||'-')}${r.browser?' · '+esc(r.browser):''}${(r.latitude!=null&&r.longitude!=null)?'<br><b>Shared exact location:</b> '+esc(r.latitude)+', '+esc(r.longitude)+(r.accuracy_m?' (±'+esc(r.accuracy_m)+' m)':'')+' — <a href="https://www.google.com/maps?q='+encodeURIComponent(r.latitude+','+r.longitude)+'" target="_blank" rel="noopener">Map-e dekhun</a>':''}${r.referrer?'<br>Kotha theke elo: '+esc(r.referrer):''}${r.language?'<br>Language: '+esc(r.language):''}</span></div></div>`).join(''):'<p class="muted">Ekhono kono visit record hoy nai. Website-e keu dhukle somoy, jayga ar page shoho ekhane dekhabe.</p>'}
+ </div>
+ <div class="card"><h2>Login history — ke login korlo (${Math.min(logins.length,200)}${totalLogins>200?' of '+totalLogins:''}, newest first)</h2>
+ ${logins.length?logins.slice(0,200).map(r=>`<div class="who-row"><div><div class="when">${esc(fmt(r.created_at))}</div><div class="ago">${esc(ago(r.created_at))}</div><div class="muted">Bangladesh time</div></div><div><b>${esc(r.name||r.email||r.phone||'-')}</b>${r.name&&(r.email||r.phone)?'<br><span class="muted">'+esc(r.email||r.phone)+'</span>':''}<br>${pill(r.event_type==='signup'?'notun account':'login')}</div><div><span class="muted">${esc(r.provider==='phone'?'Mobile number diye':r.provider==='google'?'Google diye':r.provider||'-')} · ${esc(r.device||'-')}<br>${esc(place(r))} · ${esc(r.source==='admin'?'Admin panel':'Website')}</span></div></div>`).join(''):'<p class="muted">Ekhono kono login record hoy nai. Keu login korle naam/email shoho ekhane dekhabe.</p>'}
+ </div>`;
+};
+
+</script></body></html>

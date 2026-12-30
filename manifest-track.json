@@ -1,0 +1,46 @@
+{
+  "background_color": "#063d24",
+  "categories": [
+    "sports",
+    "health",
+    "fitness"
+  ],
+  "description": "Unity Run Club run tracker \u2014 GPS distance, pace, voice km splits. Same Unity Run Club account as theunityrunclub.com; saved runs count on the club leaderboard.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "/assets/track-icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "/assets/track-icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "/assets/track-icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "/track",
+  "lang": "en",
+  "name": "Unity Run Tracker",
+  "orientation": "portrait",
+  "scope": "/track",
+  "short_name": "URC Track",
+  "shortcuts": [
+    {
+      "name": "Track your run",
+      "short_name": "Track",
+      "url": "/track"
+    }
+  ],
+  "start_url": "/track",
+  "theme_color": "#063d24",
+  "prefer_related_applications": false
+}
