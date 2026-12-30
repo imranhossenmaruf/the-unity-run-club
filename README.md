@@ -1,4 +1,11 @@
-# The Unity Run Club
+# 🏃 The Unity Run Club
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Good First Issues](https://img.shields.io/github/issues/imranhossenmaruf/the-unity-run-club/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/imranhossenmaruf/the-unity-run-club/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+[![Website](https://img.shields.io/badge/website-theunityrunclub.com-orange.svg)](https://theunityrunclub.com)
+
+> 🏃 Open-source running club platform — website, leaderboard, QR attendance, jersey shop with Stripe checkout & GPS run tracker. Built in Cumilla, Bangladesh. Fork it for your club!
 
 Open-source website and run-tracking platform for a community running club, built for [The Unity Run Club](https://theunityrunclub.com) in Cumilla, Bangladesh. Fork it, adapt it to your own club, and send pull requests back — contributions from runners and developers anywhere in the world are welcome.
 
