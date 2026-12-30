@@ -1,55 +1,127 @@
-# 🏃 The Unity Run Club
+<div align="center">
+
+# 🏃‍♂️ The Unity Run Club 🏃‍♀️
+
+### One club. One community. Every runner welcome. 💚🧡
+
+**Open-source running club platform — website, leaderboard, QR attendance, jersey shop & GPS tracker, built in Cumilla, Bangladesh 🇧🇩**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Good First Issues](https://img.shields.io/github/issues/imranhossenmaruf/the-unity-run-club/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/imranhossenmaruf/the-unity-run-club/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
-[![Website](https://img.shields.io/badge/website-theunityrunclub.com-orange.svg)](https://theunityrunclub.com)
+[![Website](https://img.shields.io/badge/🌐_website-theunityrunclub.com-orange.svg)](https://theunityrunclub.com)
+[![Stars](https://img.shields.io/github/stars/imranhossenmaruf/the-unity-run-club?style=social)](https://github.com/imranhossenmaruf/the-unity-run-club/stargazers)
+[![Forks](https://img.shields.io/github/forks/imranhossenmaruf/the-unity-run-club?style=social)](https://github.com/imranhossenmaruf/the-unity-run-club/forks)
 
-> 🏃 Open-source running club platform — website, leaderboard, QR attendance, jersey shop with Stripe checkout & GPS run tracker. Built in Cumilla, Bangladesh. Fork it for your club!
+[**🌐 Live Website**](https://theunityrunclub.com) · [**🐛 Report a Bug**](https://github.com/imranhossenmaruf/the-unity-run-club/issues/new) · [**💡 Request a Feature**](https://github.com/imranhossenmaruf/the-unity-run-club/issues/new) · [**🤝 Contribute**](CONTRIBUTING.md)
 
-Open-source website and run-tracking platform for a community running club, built for [The Unity Run Club](https://theunityrunclub.com) in Cumilla, Bangladesh. Fork it, adapt it to your own club, and send pull requests back — contributions from runners and developers anywhere in the world are welcome.
+</div>
 
-![The Unity Run Club](docs/screenshot.jpg)
+---
 
-## Features
+## ✨ Why this project?
 
-- **Club website** — home, events, news/blog, race calendar, route finder (walking routes on a map), sponsor and contact pages. English by default, Bangla when the visitor's browser language is Bangla.
-- **Members** — sign-up with email verification, auto-approval and automatic member numbers (e.g. `URC-0001`), public member directory, profile pages with badges.
-- **Leaderboard** — monthly rankings from synced runs, monthly champion, Strava connection.
-- **QR attendance** — each member has a permanent profile QR code; authorised volunteers scan it at events, duplicate same-day scans are blocked.
-- **Shop & checkout** — jersey shop with cart, size selection, detailed address form, international phone dropdown, and embedded payment on your own page (card, PayPal, Google Pay, Apple Pay, Satispay via Stripe). Price switches automatically by visitor location.
-- **Run tracker** — login-only tracking page/app shell (`track.html`) with GPS, autopause, voice km splits, intervals, ghost run, offline support and GPX export. Runs sync to the same account and leaderboard.
-- **Admin panel** — separate unlinked `/admin` page for members, events, news, orders and settings.
-- **Email** — automatic confirmation mail (registration, verification, orders, forms) via Resend.
-- **AI chat helper** — optional Gemini-powered visitor chat that emails a copy of the conversation to the visitor and the club.
+Small running clubs deserve great software too — without paying for expensive platforms. **The Unity Run Club** is a complete, real-world club system that any community can fork, adapt and run for free:
 
-## Tech stack
+- 🆓 **Free & open source** — MIT license, use it for your own club
+- 📱 **Mobile-first** — runners join, shop and track from their phones
+- 🌍 **International by design** — English/Bangla, multi-currency pricing by visitor location
+- ⚡ **Fast & simple** — plain HTML/CSS/JS, no build step, deploys on Cloudflare Pages
+- ❤️ **Built by runners, for runners** — every feature came from real club needs
 
-- Plain HTML/CSS/JavaScript front end (no build step)
-- Cloudflare Pages + a single Pages Function (`_worker.js`) for APIs
-- Supabase (Postgres + Auth) for members, runs, events, orders
-- Stripe for payments, Resend for email, Strava API for run sync
+> ⭐ **If this helps your club, give it a star — and fork it to make it yours!**
 
-## Setup
+## 📸 Screenshots
 
-1. **Supabase** — create a project, create the tables your deployment needs (members/profiles, runs, events, news, orders, site settings), enable email auth. Note your project ref and publishable key.
-2. **Configure the code** — replace the placeholders:
+> 🖼️ Screenshots coming soon — see the live site at [theunityrunclub.com](https://theunityrunclub.com)
+
+<!-- Add screenshots here: home, leaderboard, shop, tracker -->
+
+## 🚀 Features
+
+| | Feature | What it does |
+|---|---|---|
+| 🏠 | **Club website** | Home, events, news/blog, race calendar, route finder, sponsor & contact pages |
+| 👥 | **Members** | Sign-up with email verification, auto-approval, automatic member numbers (`URC-0001`), public directory, profile badges |
+| 🏆 | **Leaderboard** | Monthly rankings from synced runs, Monthly Champion, Strava connection |
+| 📷 | **QR attendance** | Permanent profile QR code, authorised volunteer scanner, duplicate same-day scans blocked |
+| 👕 | **Jersey shop** | Cart, sizes, detailed address form, international phone dropdown |
+| 💳 | **Embedded checkout** | Card, PayPal, Google Pay, Apple Pay & Satispay via Stripe — on your own page, price switches by visitor location |
+| 🛰️ | **GPS run tracker** | Login-only tracker with autopause, voice km splits, intervals, ghost run, offline support & GPX export |
+| 🗺️ | **Route finder** | Walking routes on a zoomable map, distance-based suggestions |
+| 📰 | **News & blog** | Daily running stories, race calendar for Bangladesh |
+| 🔐 | **Admin panel** | Separate unlinked `/admin` for members, events, news, orders & settings |
+| ✉️ | **Automatic email** | Registration, verification, order & form confirmations via Resend |
+| 🤖 | **AI chat helper** | Optional Gemini-powered visitor chat that emails the conversation to visitor & club |
+| 🌐 | **Two languages** | English by default, Bangla when the visitor's browser language is Bangla |
+
+## 🛠️ Tech stack
+
+| Layer | Technology |
+|---|---|
+| 🎨 Frontend | Plain HTML / CSS / JavaScript (no build step) |
+| ☁️ Hosting & API | Cloudflare Pages + Pages Function (`_worker.js`) |
+| 🗄️ Database & Auth | Supabase (Postgres + Auth) |
+| 💳 Payments | Stripe (card, PayPal, Google Pay, Apple Pay, Satispay) |
+| ✉️ Email | Resend |
+| ⌚ Run sync | Strava API |
+
+## ⚡ Quick start
+
+1. **Fork & clone** this repo 🍴
+2. **Supabase** — create a project, enable email auth, create the tables your deployment needs (members/profiles, runs, events, news, orders, site settings)
+3. **Configure** — replace the placeholders in the code:
    - `YOUR_PROJECT_REF` → your Supabase project ref
    - `YOUR_SUPABASE_PUBLISHABLE_KEY` → your Supabase publishable (anon) key
    - `YOUR_STRAVA_CLIENT_ID` → your Strava API client ID (optional)
    - `01XXXXXXXXX` → your club's official WhatsApp/phone number
    - `admin@example.com` → your admin email
-   - Club name, domain, social links and prices to your own.
-3. **Cloudflare Pages** — deploy this folder as a Pages project. Set the environment variables/secrets listed in [`.env.example`](.env.example) in Pages → Settings → Variables and Secrets. **Never commit real secret values.**
-4. **Stripe** — create a Stripe account, enable the payment methods you want, add the webhook endpoint `https://your-domain.example/api/stripe/webhook`.
-5. **Resend** — verify your sending domain for confirmation emails.
+   - Club name, domain, social links and prices → your own
+4. **Cloudflare Pages** — deploy this folder; set the secrets listed in [`.env.example`](.env.example) under Settings → Variables and Secrets. 🔑 **Never commit real secret values**
+5. **Stripe** — enable your payment methods, add webhook `https://your-domain.example/api/stripe/webhook`
+6. **Resend** — verify your sending domain for confirmation emails
 
-Local preview: serve the folder with any static server, e.g. `npx serve .` — API features need the Cloudflare/Supabase/Stripe setup above.
+Local preview: `npx serve .` — API features need the Cloudflare/Supabase/Stripe setup above.
 
-## Contributing
+## 🤝 Contributing — runners & developers welcome!
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). New here? Look for issues labelled **`good first issue`** and **`help wanted`** — small, clearly described tasks for first-time contributors.
+You don't need to be an expert. Designers, translators, testers and first-time contributors are all welcome. 💪
 
-## License
+1. 👀 Browse [**good first issues**](https://github.com/imranhossenmaruf/the-unity-run-club/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) — small, clearly described tasks
+2. 🍴 Fork the repo and create a branch
+3. 🛠️ Make your change, test it on mobile width too
+4. 🔀 Open a pull request — see [CONTRIBUTING.md](CONTRIBUTING.md)
 
-MIT — see [LICENSE](LICENSE). You may use, copy and adapt this code for your own club; please keep the copyright notice.
+**Ideas we'd love help with:** 🌐 more languages · 📱 mobile polish · 🎨 design improvements · 🐛 bug fixes · 📖 documentation · ⌚ more watch/run sync options
+
+## 🗺️ Roadmap
+
+- [ ] 📸 Screenshots & demo video in this README
+- [ ] 🌐 More languages for the website
+- [ ] 📱 Tracker app improvements (offline maps, better splits)
+- [ ] 🏅 Event registration with bib numbers
+- [ ] 🎽 More shop products & size guides
+- [ ] 🤖 AI chat helper for every club that forks this
+
+## 🌍 Community
+
+- 🌐 **Website:** [theunityrunclub.com](https://theunityrunclub.com)
+- 📘 **Facebook page:** [The Unity Run Club](https://www.facebook.com/share/14z5LkBTt7X/)
+- 👥 **Facebook group:** [Join the group](https://www.facebook.com/share/g/18GFdb2TZD/)
+- 📸 **Instagram:** [@unityrunclub.urc](https://www.instagram.com/unityrunclub.urc)
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE). Use, copy and adapt this code for your own club; please keep the copyright notice.
+
+---
+
+<div align="center">
+
+### 🏃 Run together. Grow together. 💚
+
+**⭐ Star this repo · 🍴 Fork it for your club · 🤝 Send a pull request**
+
+Made with ❤️ in Cumilla, Bangladesh 🇧🇩
+
+</div>
